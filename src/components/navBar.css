@@ -1,0 +1,65 @@
+.imagen-logo{
+    display: flex;
+    width: 200px;
+    left: 0;
+  }
+
+.navbar {
+    background-color: #333;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: x-large;
+    margin: 1%;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    max-height: 50px;
+}
+
+.navbar-link {
+    background-color: transparent;
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-link:hover {
+    background-color: #555;
+    cursor: pointer;
+}
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* Agregar estas reglas al archivo navBar.css */
+
+/* Ocultar el botón del menú en pantallas más grandes */
+@media screen and (min-width: 768px) {
+    .menu-btn{
+        display: none;
+    }
+    .menu-desplegable{
+        display: none;
+    }
+
+}
+
+/* Ocultar el menú en pantallas más pequeñas */
+@media screen and (max-width: 767px) {
+    .menu-btn, .menu {
+        display: none;
+    }
+    .menu-desplegable{
+        display: block;
+    }
+    
+}
+.username-nav{
+    color: white;
+}

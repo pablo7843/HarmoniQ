@@ -1,0 +1,87 @@
+.register-page {
+    margin-top: 30px;
+    font-family: 'Dosis', sans-serif;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 50px;
+    border: 1px solid #ccc;
+    border-radius: 10%;
+    background-color: #f9f9f9;
+    font-size: 2vh;
+    margin-bottom: 40px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 3rem;
+    padding-bottom: 50px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    width: 100%; /* Ancho completo para alinear correctamente los inputs */
+}
+
+label {
+    display: flex;
+    text-align: start;
+    padding-bottom: 20px;
+    width: 100%; /* Ancho completo para alinear correctamente los inputs */
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.register-button {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 100px;
+    min-height: 50px;
+    text-align: center;
+}
+
+.register-button:hover {
+    background-color: #0056b3;
+}
+
+.error-message {
+    color: #dc3545;
+    margin-top: 5px;
+}
+
+.link-login {
+    color: black;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.link-login:hover {
+    text-decoration: underline;
+}
+
+/* Estilos adicionales para pantallas con un ancho máximo de 768px (puedes ajustar este valor según tus necesidades) */
+@media screen and (max-width: 768px) {
+    .register-page {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 100px;
+    }
+}

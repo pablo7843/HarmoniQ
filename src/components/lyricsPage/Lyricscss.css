@@ -1,0 +1,60 @@
+/* Lyricscss.css */
+
+.lyrics-page {
+    display: flex;
+    margin-bottom: 30px;
+    margin-top: 30px
+  }
+
+  .song-details > h2{
+    padding: 0;
+  }
+  
+  .lyrics-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    max-height: 400px;
+    overflow-y: auto;
+    margin-left: 8%;
+    width: 60%;
+  }
+  
+  .lyrics-line {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  .song-details {
+    padding: 20px;
+  }
+
+  .spotify-player{
+    margin-bottom: 30px;
+  }
+  
+  /* Media query para dispositivos móviles */
+  @media (max-width: 768px) {
+    .lyrics-page {
+      flex-direction: column-reverse; /* Cambiamos la dirección de los elementos en dispositivos móviles */
+      margin-bottom: 50px;
+      display: flex;
+      align-items: center;
+    }
+  
+    .song-details {
+      order: 1; /* Cambiamos el orden del contenedor de detalles de la canción */
+    }
+  
+    .lyrics-container {
+      max-height: none; /* Quitamos la altura máxima en dispositivos móviles para permitir que las letras ocupen todo el espacio disponible */
+      overflow-y: visible; /* Permitimos que las letras se expandan libremente en dispositivos móviles */
+      margin-bottom: 80px; /* Agregamos un margen inferior para separar los contenedores en dispositivos móviles */
+      margin-left: 0;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+  }
+  

@@ -1,0 +1,149 @@
+.playlist-container{
+    margin: 10px;
+}
+
+.playlist-container > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px;
+    padding: 5px 10px;
+    border: 1px solid;
+  }
+  
+  .playlist-container > div > div > h2 {
+    padding: 0;
+    font-size: 3vh;
+    max-width: 400px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .playlist-container > div > p {
+    padding: 0;
+    font-size: 3vh;
+  }
+  
+  .playlist-container > div > div > img {
+    width: 10vh;
+    height: 10vh;
+  }
+  
+  .playlist-page {
+    display: flex;
+    margin-bottom: 20px;
+  }
+  
+  .playlist-izquierda {
+    width: 0; /* Ajusta el ancho a 0 para que el componente no sea visible inicialmente */
+    transition: width 0.3s ease; /* Agregado para la animación */
+    overflow: hidden; /* Oculta cualquier contenido que se desborde */
+  }
+  
+  .playlist-derecha {
+    width: 100%; /* Ocupa prácticamente el 100% del ancho */
+    transition: margin-left 0.3s ease; /* Agregado para la animación */
+  }
+  
+  .navbar-vertical.collapsed + .playlist-derecha {
+    margin-left: 60px; /* Ajusta el margen izquierdo para dar espacio a la NavBar Vertical */
+  }
+  
+  .derecha-arriba {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 70px;
+  }
+  
+  .derecha-arriba > img {
+    width: 100px; /* Tamaño de la imagen */
+    border-radius: 10px;
+  }
+  
+  @media (max-width: 768px) {
+    .derecha-arriba {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  
+    .derecha-arriba > img {
+      width: 50px;
+    }
+  }
+  
+  .datos-canciones {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+  }
+  
+  .datos-izquierda {
+    display: flex;
+    gap: 20px;
+    padding-left: 10px;
+    align-items: center;
+  }
+  
+  .datos-izquierda > a:hover {
+    text-decoration: underline;
+    color: #1db954;
+    cursor: pointer;
+  }
+  
+  .datos-derecha {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .datos-derecha p {
+    margin: 0;
+  }
+  
+  .playlist-item {
+    overflow: auto;
+  }
+  
+  .estados-botones {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  
+  @media (max-width: 768px) {
+    .playlist-page {
+      margin-bottom: 80px;
+    }
+  
+    .datos-canciones {
+      margin-left: 0; /* Elimina el margen izquierdo en dispositivos móviles */
+      padding: 10px;
+    }
+  }
+  
+  button {
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  button:hover {
+    transform: scale(1.05);
+  }
+  
+  .ordenamiento select {
+    padding: 8px 10px; /* Espacio interior */
+    border: 1px solid #ccc; /* Borde del select */
+    border-radius: 5px;
+    background-color: white; /* Fondo del select */
+    font-size: 14px;
+  }
+  

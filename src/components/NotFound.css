@@ -1,0 +1,32 @@
+.not-found-container {
+    text-align: center;
+    margin-top: 50px;
+  }
+  
+  .error-icon {
+    font-size: 4rem;
+    color: #CE0404; /* Color rojo */
+  }
+  
+  .not-found-container > h1 {
+    font-size: 2rem;
+    margin-top: 20px;
+  }
+  
+  .not-found-container > p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+  }
+  
+  .not-found-container > a {
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #1e90ff; /* Color azul */
+    font-weight: bold;
+  }
+  
+  .not-found-container > a:hover {
+    text-decoration: underline;
+  }
+  
