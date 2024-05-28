@@ -1,0 +1,112 @@
+.navbar-vertical {
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo negro con 50% de transparencia */
+    backdrop-filter: blur(10px); /* Aplica el desenfoque */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    position: fixed;
+    font-size: 2vh;
+    transition: transform 0.3s ease; /* Cambiado de 'width' a 'transform' */
+    z-index: 1000; /* Asegura que la NavBar esté sobre el contenido de favoritos */
+    left: 0; /* Posiciona la NavBar a la izquierda */
+}
+
+.navbar-vertical.collapsed {
+    /* width: 60px; */
+    transform: translateX(-100%); /* Oculta la NavBar hacia la izquierda */
+}
+
+.navbar-vertical.fully-collapsed {
+    /* width: 0; */
+    transform: translateX(-200%); /* Oculta completamente la NavBar hacia la izquierda */
+}
+
+.navbar-logo {
+    margin-bottom: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.navbar-vertical.collapsed .navbar-logo {
+    opacity: 0;
+}
+
+.menu-vertical {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: opacity 0.3s ease;
+}
+
+.navbar-vertical.collapsed .menu-vertical {
+    opacity: 0;
+}
+
+.navbar-linkVertical {
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-linkVertical:hover {
+    background-color: #2B5478;
+}
+
+.username-navVertical {
+    padding: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-logo {
+    width: 200px;
+    height: auto;
+    transition: width 0.3s ease;
+}
+
+.navbar-vertical.collapsed .imagen-logo {
+    width: 0;
+    height: 0;
+}
+
+.toggle-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2em;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: -40px;
+    transition: transform 0.3s ease;
+}
+
+.navbar-vertical.collapsed .toggle-button {
+    transform: rotate(180deg);
+}
+
+
+/* Media query para pantallas más grandes que el tamaño móvil */
+@media (min-width: 769px) {
+    .navbar-vertical {
+        width: 30%;
+    }
+}
+
+/* Media query para pantallas de tamaño móvil */
+@media (max-width: 768px) {
+    .navbar-vertical {
+        width: 50%;
+    }
+}

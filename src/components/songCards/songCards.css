@@ -1,0 +1,44 @@
+.cancion{
+    margin:10px;
+    border:1px solid black;
+    padding: 20px;
+    box-shadow:  5px 6px 10px rgba(33,33,33,.2); 
+    border: none;
+}
+
+.cancion > select{
+    margin: 10px;
+}
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    gap:10px;
+    color: #212121;
+    justify-content: center;
+    padding: 10px;
+    
+}
+.cancion img{
+    width: 200px;
+    height: 200px;
+    transition: all ease .5s;
+}
+.cancion img:hover{
+    transform: scale(1.1);
+    transition: all ease .5s;
+
+}
+
+.cancion > h2{
+    padding-bottom: 0;
+}
+
+.cancion > h3{
+    padding: 10px;
+}
+
+.cancion > a:hover{
+    color: #ccc;
+    cursor: pointer;
+    text-decoration: underline;
+}

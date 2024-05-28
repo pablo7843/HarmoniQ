@@ -1,0 +1,218 @@
+*{
+  font-family: Helvetica, Arial, sans-serif;
+}
+img {
+-webkit-user-drag: none; /* Para que las imagenes no puedan ser arrastradas a otra pestaña */
+}
+
+h1{
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.contenedor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas de igual ancho */
+  grid-gap: 10px; /* Espacio entre elementos */
+  padding: 15px;
+}
+.contenedor{
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.grid {
+  padding: 5px;
+  background-color: #242424;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  color: white;
+}
+
+.grid > img:hover {
+  transform: scale(1.1);
+  transition: transform 0.6s ease; 
+}
+
+
+.izquierda {
+  width: 64%;
+  background-color: #121212;
+  margin-left: 1%;
+  margin-bottom: 1%;
+  border-radius: 20px;
+}
+
+.derecha {
+  margin-right: 1%;
+  margin-left: 1%;
+  margin-bottom: 1%;
+  background-color: #121212;
+  width: 33%;
+  border-radius: 20px;
+}
+
+/* Estilos específicos para los elementos de la cuadrícula */
+.album {
+  background-color: #242424;
+  cursor: pointer;
+  transition: background-color ease-in 0.2s;
+}
+
+.album:hover{
+  background-color: #616266;
+}
+
+.izquieda1{
+  grid-column: 1;
+  grid-row: 1;
+}
+.izquierda1{
+  padding: 10px;
+  background-color: transparent;
+  display: flex;
+  align-self: center;
+  font-size: 20px;
+  border: none;
+}
+.izquierda2{
+  padding: 10px;
+  background-color: transparent;
+  justify-content: flex-end;
+  display: flex;
+  border: none;
+}
+
+.izquierda2 > img{
+  width: 30px;
+  right: 0;
+  border-radius: 100%;
+  padding: 5px;
+  background-color: transparent;
+  transition: background-color 0.3s ease; 
+}
+
+.izquierda2 >img:hover{
+  cursor: pointer;
+  background-color: #ccc;
+}
+
+.album{
+  display: flex;
+  align-items: center;
+  border: none;
+}
+
+.album > a{
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+  width: 100%;
+}
+
+.album > a > svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* grid de albumes */
+
+
+
+
+.imagen-grande {
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  margin-bottom: 10px;
+  bottom: 40px;
+  position: relative; 
+}
+
+.imagen-grande > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative; /* Asegura que el texto se posicione correctamente sobre la imagen */
+}
+
+.imagen-grande h1 {
+  position: sticky;
+  top: 45%;
+  color: white;
+  text-align: center;
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.5); /* Para hacer el texto más legible */
+  padding: 10px; /* Añadir relleno para mayor claridad */
+}
+
+.imagen-grande a {
+position: sticky;
+top: 35%;
+transform: translate(-50%, -50%);
+color: white;
+text-align: center;
+z-index: 1;
+background-color: rgba(0, 0, 0, 0.5); /* Para hacer el texto más legible */
+padding: 10px; /* Añadir relleno para mayor claridad */
+background-color: #333;
+border-radius: 5px;
+text-decoration: none;
+font-weight: bold;
+}
+
+.imagen-grande > a:hover{
+background-color: #2B5478;
+color: black;
+}
+.espaciador{
+  width: 100%;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+  
+@media screen and (max-width: 768px) { 
+  .contenedor {
+    flex-direction: column;
+  }
+
+  .izquierda {
+    width: 98%; 
+    margin: 1%; 
+    margin-bottom: 10px; 
+  }
+
+  .derecha {
+    width: 98%; 
+    margin: 1%; 
+    margin-bottom: 100px;
+  }
+  .espaciador{
+    width: 0;
+    height: 0;
+  }
+}
+
+.grid-layout .contenedor-grid {
+  grid-template-columns: repeat(minmax(150px, 1fr)); /* Distribuye los elementos en filas según el espacio disponible */
+}
+
+.ver-mas-container {
+  padding: 10px;
+  grid-column: span 2;
+}
+
+.ver-mas {
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.5s ease;
+}
+
+.ver-mas:hover {
+  color: #1AD65C;
+}
+
