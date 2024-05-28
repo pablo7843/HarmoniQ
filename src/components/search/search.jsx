@@ -1,5 +1,5 @@
 import React from 'react';
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './search.css';
 import { SongCards } from '../songCards/SongCards'
 import { FormattedMessage } from 'react-intl';
