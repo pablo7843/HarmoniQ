@@ -61,13 +61,6 @@ const LyricsPage = () => {
     fetchSongData();
   }, [playlistName, songId]);
 
-  const calcularMinutosSegundos = (milliseconds) => {
-    const totalSeconds = Math.floor(milliseconds / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-  };
-
   return (
     <div className="lyrics-page">
       {songData && ( 
@@ -76,6 +69,7 @@ const LyricsPage = () => {
             <iframe
               src={`https://open.spotify.com/embed/track/${songId}?utm_source=generator`}
               width="100%"
+              title="iframe-lyrics"
               height="352"
               frameBorder="0"
               allowFullScreen=""

@@ -26,7 +26,6 @@ const links = [
 
 const NavBar = () => {
     const navigate = useNavigate();
-    const location = useLocation();
     const [username, setUsername] = useState('');
 
     useEffect(() => {

@@ -5,9 +5,7 @@ import LanguageSelector from '../languages/languageSelector';
 import './footer.css'; 
 
 const Footer = ({ onLanguageChange }) => {
-    const handleChangeLanguage = (newLocale) => {
-        onLanguageChange(newLocale);
-    };
+
 
     return (
         <footer className="footer">
@@ -27,14 +25,14 @@ const Footer = ({ onLanguageChange }) => {
                 <div className="footer-section">
                     <h3><FormattedMessage id="contact" /></h3><br />
                     <div className="footer-section-iconos">
-                        <a href="#" target="_blank">
-                            <img className='iconos' src="/gmail.png"/>
+                        <a href="/" target="_blank">
+                            <img className='iconos' alt='' src="/gmail.png"/>
                         </a>
-                        <a href="#" target="_blank">
-                            <img className='iconos' src="/instagram.png"/>
+                        <a href="/" target="_blank">
+                            <img className='iconos' alt='' src="/instagram.png"/>
                         </a>
-                        <a href="#" target="_blank">
-                            <img className='iconos' src="/youtube.png"/>
+                        <a href="/" target="_blank">
+                            <img className='iconos' alt=''src="/youtube.png"/>
                         </a>
                     </div>
                 </div>

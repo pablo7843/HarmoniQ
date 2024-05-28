@@ -37,6 +37,7 @@ const PlaylistPage = () => {
             height="352"
             frameBorder="0"
             allowFullScreen=""
+            title="iframe-lyrics"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
           ></iframe>

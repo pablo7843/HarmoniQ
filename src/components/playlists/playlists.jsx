@@ -37,7 +37,7 @@ const Playlists = () => {
         return;
       }
 
-      const { data, error } = await supabase
+      const { error } = await supabase
         .rpc('create_playlist_table', { playlist_name: playlistName.toLowerCase() });
 
       if (error) {
