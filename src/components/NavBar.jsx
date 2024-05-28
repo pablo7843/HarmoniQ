@@ -1,6 +1,6 @@
 // NavBar.js
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaHome, FaSearch, FaSignOutAlt, FaUser, FaUserPlus, FaHeart } from 'react-icons/fa'; // Importa FaHeart
 import "../components/navBar.css";
 import MenuDesplegable from '../components/menu/menu';

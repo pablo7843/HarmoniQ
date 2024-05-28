@@ -140,7 +140,9 @@ const FavoritesPage = () => {
                   <h3>{song.artist}</h3>
                   <p><FormattedMessage id="duration" />: {calcularMinutosSegundos(song.duration)}</p>
                   <Link to={`/favorites/${playlistName}/${song.idSong}/${song.title}`}><FormattedMessage id='play-song' /></Link>
-                  <a onClick={() => redirectToSpotify(song.uriSong)}>Spotify</a>
+                  <button onClick={() => redirectToSpotify(song.uriSong)} style={{ background: 'none', border: 'none', color: 'blue', textDecoration: 'underline', cursor: 'pointer' }}>
+                    Spotify
+                  </button>
                 </div>
               )}
             </div>
