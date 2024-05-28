@@ -40,7 +40,7 @@ async function logoutSupabase(token) {
   const headersAux = { ...headers, Authorization: `Bearer ${token}` };
   const data = await supaRequest(url, 'post', headersAux, {});
   let username = localStorage.getItem("username");
-  if(username == "" || username == null){
+  if(username === "" || username === null){
     username = "Desconocido";
   }
   
