@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+# 🎵 HarmoniQ | Web Music Reproducer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Status-Work_in_Progress-orange?style=for-the-badge" alt="Status" />
+</p>
 
-## Available Scripts
+**HarmoniQ** es un reproductor de música basado en web diseñado para ofrecer una experiencia de streaming fluida, minimalista y eficiente. Este proyecto integra una interfaz reactiva con un backend escalable para la gestión de contenido multimedia.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🎓 Proyecto Académico
+Este repositorio contiene el **Proyecto Final de Grado (TFG)** para el ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**. En él se aplican los conocimientos avanzados de arquitectura frontend, gestión de estados globales y servicios en la nube.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Características
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* **Streaming de Audio:** Reproducción de alta fidelidad sin tiempos de espera excesivos.
+* **Gestión con Supabase:** Almacenamiento de archivos de audio y metadatos (artistas, álbumes) centralizado.
+* **Interfaz Minimalista:** Diseño enfocado en la usabilidad y el rendimiento visual.
+* **Controles Dinámicos:** Manejo de reproducción, volumen y navegación entre pistas de forma intuitiva.
 
-### `npm test`
+## 🛠️ Stack Tecnológico
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Módulo | Tecnología |
+| :--- | :--- |
+| **Frontend** | React.js (Hooks & Context API) |
+| **Backend / DB** | Supabase (PostgreSQL + Storage) |
+| **Styling** | CSS3 Custom Properties (Theming) |
+| **Build Tool** | Vite |
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📦 Instalación y Configuración
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Sigue estos pasos para desplegar el entorno de desarrollo localmente:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Clonar el repositorio
+```bash
+git clone [https://github.com/pablo7843/HarmoniQ.git](https://github.com/pablo7843/HarmoniQ.git)
+cd HarmoniQ
+```
+### 2. Instalar dependencias
 
-### `npm run eject`
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Variables de Entorno
+Crea un archivo .env en la raíz del proyecto y añade tus credenciales:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Fragmento de código
+```bash
+VITE_SUPABASE_URL=tu_proyecto_url
+VITE_SUPABASE_ANON_KEY=tu_clave_anonima
+cd HarmoniQ
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+4. Lanzar Aplicación
+```bash
+npm run dev
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📂 Estructura del Proyecto
 
-## Learn More
+```text
+HarmoniQ/
+├── public/                # Archivos estáticos
+├── src/
+│   ├── assets/            # Estilos y multimedia
+│   ├── components/        # UI Modular
+│   │   ├── layout/        # Navbar, Sidebar, Player
+│   │   ├── player/        # Controles de audio
+│   │   └── track/         # Tarjetas de canciones
+│   ├── context/           # AudioContext.jsx (Estado Global)
+│   ├── hooks/             # useAudio, useSupabase
+│   ├── pages/             # Home, Search, Library
+│   ├── services/          # supabaseClient.js (Configuración)
+│   ├── utils/             # Helpers de tiempo y formato
+│   ├── App.jsx            # Router y estructura principal
+│   └── main.jsx           # Punto de entrada React
+├── .env.example           # Plantilla de variables de entorno
+├── package.json           # Dependencias y scripts
+└── vite.config.js         # Configuración de Vite
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🛡️ Roadmap
+- [ ] Listas de reproducción personalizadas.
+- [ ] Búsqueda global por artista.
+- [ ] Modo offline (PWA).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## ✒️ Autor
+* **Pablo** - [pablo7843](https://github.com/pablo7843)
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+<p align="center">Developed with 💚</p>
