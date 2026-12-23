@@ -12,17 +12,8 @@ const LyricsPage = () => {
 
   useEffect(() => {
     const fetchLyrics = async () => {
-      const url = `https://spotify-web2.p.rapidapi.com/track_lyrics/?id=${songId}`;
-      const options = {
-        method: 'GET',
-        headers: {
-          'X-RapidAPI-Key': 'ae985805c6mshee2140cd74fede2p1a6f1fjsnba2a117f0061',
-          'X-RapidAPI-Host': 'spotify-web2.p.rapidapi.com',
-        },
-      };
-
       try {
-        const response = await fetch(url, options);
+        const response = await fetch(`/api/spotify?id=${encodeURIComponent(songId)}`);
         const result = await response.json();
         if (result.lyrics && result.lyrics.lines) {
           setLyrics(result.lyrics.lines);

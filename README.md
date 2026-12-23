@@ -107,14 +107,19 @@ cd HarmoniQ
 # 2. Instalar dependencias
 npm install
 
-# 3. Arrancar en desarrollo (http://localhost:3000)
-npm start
+# 3. Guardar la clave de RapidAPI (el archivo no se sube a Git)
+echo "RAPIDAPI_KEY=tu_clave" > .env
 
-# 4. Build de producción
+# 4. Arrancar en desarrollo (http://localhost:3000)
+npx vercel dev
+
+# 5. Build de producción
 npm run build
 ```
 
-> ⚠️ **Nota de seguridad:** actualmente las claves de la API y de Supabase están embebidas en el código del cliente. Para producción, muévelas a variables de entorno (`REACT_APP_*`) y restringe su uso; las claves expuestas en un repo público deben rotarse.
+Con `npm start` la web funciona, pero sin búsqueda ni letras: esas dos pasan por la función `api/spotify.js`, que necesita `vercel dev`. En Vercel, la clave va en la variable de entorno `RAPIDAPI_KEY`.
+
+> 🔐 **Seguridad:** la clave de RapidAPI solo existe en el servidor. La de Supabase que aparece en el cliente es la pública (`anon`); lo que protege los datos son las políticas RLS de la base.
 
 ---
 
