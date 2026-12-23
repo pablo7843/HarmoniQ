@@ -1,19 +1,22 @@
 <div align="center">
+<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="HarmoniQ: un boton de play junto a un ecualizador que baila, con notas musicales" width="100%"></a>
+</div>
+
+<div align="center">
 
 # 🎵 HarmoniQ
 
-### `> STREAMING_PLATFORM_INITIALIZED`
+### `> MUSIC_LIBRARY_INITIALIZED`
 
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Create React App](https://img.shields.io/badge/CRA-09D3AC?style=for-the-badge&logo=createreactapp&logoColor=white)](https://create-react-app.dev/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![Status](https://img.shields.io/badge/Status-Live-00FF41?style=for-the-badge)](https://harmoni-q.vercel.app)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://harmoni-q.vercel.app)
 
-**Plataforma de streaming de música construida con React y Supabase. Focalizada en la gestión de sesiones seguras, reproducción optimizada y una interfaz minimalista.**
+**Aplicación web de música hecha con React y Supabase: busca canciones, organízalas en listas de reproducción y escúchalas con el reproductor integrado de Spotify. Proyecto de fin de ciclo (DAW).**
 
-[🚀 Ver Demo en Vivo](https://harmoni-q.vercel.app) · [🐛 Reportar Bug](https://github.com/pablo7843/HarmoniQ/issues) · [💡 Solicitar Feature](https://github.com/pablo7843/HarmoniQ/issues)
+[🚀 Ver Demo](https://harmoni-q.vercel.app) · [🐛 Reportar Bug](https://github.com/pablo7843/HarmoniQ/issues)
 
 </div>
 
@@ -28,68 +31,71 @@
 - [Instalación](#-instalación)
 - [Estructura del Proyecto](#-estructura-del-proyecto)
 - [Contexto Académico](#-contexto-académico)
-- [Roadmap](#-roadmap)
 - [Autor](#-autor)
 
 ---
 
 ## 📖 Descripción
 
-HarmoniQ es un reproductor web de música que integra una interfaz reactiva con un backend gestionado en la nube. Permite reproducir audio en streaming, gestionar biblioteca de canciones con álbumes y artistas, y mantener una sesión de usuario segura con autenticación mediante Supabase.
+HarmoniQ permite buscar canciones a través de una API de Spotify (vía RapidAPI), guardarlas en listas de reproducción propias y reproducirlas mediante el **reproductor embebido de Spotify**. La búsqueda de letras usa la misma API. La autenticación y el almacenamiento de las listas se gestionan con **Supabase**.
 
-El proyecto destaca por su arquitectura modular, el uso de Context API para el estado global del reproductor y Custom Hooks para la lógica de negocio reutilizable.
+> La reproducción se hace con el *embed* oficial de Spotify (iframe), no con archivos de audio propios.
 
 ---
 
 ## ✨ Características
 
-- **Streaming de audio** — Reproducción de alta fidelidad sin tiempos de espera.
-- **Autenticación segura** — Login/Registro mediante Supabase Auth.
-- **Biblioteca personal** — Exploración de canciones, álbumes y artistas.
-- **Reproductor dinámico** — Controles de play/pause, volumen, siguiente y anterior.
-- **Estado global** — Gestión del reproductor con Context API.
-- **Diseño responsive** — Interfaz adaptada a cualquier tamaño de pantalla.
+- **Búsqueda de canciones** por nombre (API de Spotify vía RapidAPI).
+- **Listas de reproducción propias** — crear, listar y abrir listas guardadas en Supabase.
+- **Guardar canciones** en una lista desde los resultados de búsqueda.
+- **Reproductor de Spotify** embebido para canciones y listas.
+- **Letras** de la canción junto al reproductor.
+- **Autenticación** con Supabase (registro, login, logout).
+- **Multiidioma** ES / EN / VAL con `react-intl`.
+- **Diseño responsive** con navegación propia (barra superior y vertical).
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-| Capa | Tecnología | Uso |
-|------|-----------|-----|
-| **Frontend** | React.js (Hooks + Context API) | UI y gestión de estado |
-| **Build Tool** | Vite | Bundler y servidor de desarrollo |
-| **Backend / DB** | Supabase (PostgreSQL) | Autenticación y base de datos |
-| **Storage** | Supabase Storage | Archivos de audio y metadatos |
-| **Styling** | CSS3 Custom Properties | Theming y estilos modulares |
-| **Deploy** | Vercel | Hosting en producción |
+| Capa | Tecnología |
+|------|-----------|
+| **Framework** | React 18 (Create React App — `react-scripts`) |
+| **Enrutado** | react-router-dom 6 |
+| **Backend / Auth** | Supabase (`@supabase/supabase-js` + REST por `fetch`) |
+| **API de música** | Spotify Web API vía RapidAPI (búsqueda y letras) |
+| **Reproducción** | Spotify Embed (iframe) |
+| **i18n** | react-intl (ES / EN / VAL) |
+| **UI** | CSS propio · FontAwesome |
+| **HTTP** | `fetch` · axios |
+| **Deploy** | Vercel |
 
 ---
 
 ## 🏗️ Arquitectura
 
 ```
-React (Context API + Hooks)
-        │
-        ├── AudioContext ──► Estado global del reproductor
-        ├── useAudio     ──► Lógica de reproducción
-        └── useSupabase  ──► Queries a la base de datos
-                │
-         Supabase Client
-                │
-    ┌───────────┴──────────┐
-    │                      │
-PostgreSQL              Storage
-(canciones, usuarios)  (archivos .mp3)
+Navegador (React SPA — CRA)
+   │
+   ├── Búsqueda ───────────► RapidAPI (Spotify Web)
+   ├── Letras ─────────────► RapidAPI (track_lyrics)
+   ├── Reproducción ───────► Spotify Embed (iframe)
+   │
+   └── Auth + Playlists ───► Supabase
+                              ├── Auth (/auth/v1)
+                              └── RPC: get_playlists, create_playlist_table
 ```
+
+Rutas principales: `/`, `/home`, `/login`, `/register`, `/search`, `/playlists`, `/playlist/:playlistId`, `/favorites/:playlistName`, `/favorites/:playlistName/:songId/:songTitle` (letras) y 404.
 
 ---
 
 ## 🚀 Instalación
 
 ### Prerrequisitos
-
-- Node.js v18+
-- Cuenta en [Supabase](https://supabase.com) con un proyecto creado
+- Node.js 18+
+- Un proyecto de Supabase
+- Una clave de RapidAPI con acceso a una API de Spotify Web
 
 ### Pasos
 
@@ -101,23 +107,14 @@ cd HarmoniQ
 # 2. Instalar dependencias
 npm install
 
-# 3. Configurar variables de entorno
-cp .env.example .env
+# 3. Arrancar en desarrollo (http://localhost:3000)
+npm start
+
+# 4. Build de producción
+npm run build
 ```
 
-Edita el archivo `.env` con tus credenciales de Supabase:
-
-```env
-VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
-VITE_SUPABASE_ANON_KEY=tu_clave_anonima
-```
-
-```bash
-# 4. Lanzar en desarrollo
-npm run dev
-```
-
-La app estará disponible en `http://localhost:5173`
+> ⚠️ **Nota de seguridad:** actualmente las claves de la API y de Supabase están embebidas en el código del cliente. Para producción, muévelas a variables de entorno (`REACT_APP_*`) y restringe su uso; las claves expuestas en un repo público deben rotarse.
 
 ---
 
@@ -125,48 +122,29 @@ La app estará disponible en `http://localhost:5173`
 
 ```
 HarmoniQ/
-├── public/                   # Archivos estáticos
+├── public/
 ├── src/
-│   ├── assets/               # Estilos globales y multimedia
+│   ├── App.js · index.js
+│   ├── login.jsx · register.jsx
 │   ├── components/
-│   │   ├── layout/           # Navbar, Sidebar, Player
-│   │   ├── player/           # Controles de audio
-│   │   └── track/            # Tarjetas de canciones
-│   ├── context/
-│   │   └── AudioContext.jsx  # Estado global del reproductor
-│   ├── hooks/
-│   │   ├── useAudio.js       # Lógica de reproducción
-│   │   └── useSupabase.js    # Queries a Supabase
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Search.jsx
-│   │   └── Library.jsx
-│   ├── services/
-│   │   └── supabaseClient.js # Configuración del cliente
-│   ├── utils/                # Helpers de tiempo y formato
-│   ├── App.jsx               # Router y estructura principal
-│   └── main.jsx              # Punto de entrada
-├── .env.example
-├── package.json
-└── vite.config.js
+│   │   ├── supaClient.js · http.js · GenericSupabase.js   # Supabase
+│   │   ├── users.js                                        # login/registro/logout
+│   │   ├── search/          # búsqueda de canciones
+│   │   ├── songCards/       # tarjetas + guardar en playlist
+│   │   ├── playlists/       # crear y listar playlists
+│   │   ├── playlist/        # reproductor de una playlist
+│   │   ├── lyricsPage/      # letras + reproductor
+│   │   ├── home/ · menu/ · navVertical/ · footer/ · slider/
+│   │   └── languages/       # messages_es / _en / _val + selector
+│   └── *.css
+└── package.json
 ```
 
 ---
 
 ## 🎓 Contexto Académico
 
-Este proyecto es el **Trabajo de Fin de Grado (TFG)** del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**. Aplica conocimientos de arquitectura frontend moderna, gestión de estados globales y servicios en la nube.
-
----
-
-## 📡 Roadmap
-
-- [x] Reproducción de audio en streaming
-- [x] Autenticación con Supabase
-- [x] Biblioteca de canciones
-- [ ] Listas de reproducción personalizadas
-- [ ] Búsqueda global por artista
-- [ ] Modo offline (PWA)
+Proyecto de fin de ciclo del **Grado Superior de Desarrollo de Aplicaciones Web (DAW)**.
 
 ---
 
@@ -174,7 +152,7 @@ Este proyecto es el **Trabajo de Fin de Grado (TFG)** del ciclo formativo de **D
 
 **Pablo Climent**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://portfolio-pablo-five.vercel.app/es/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://pcliment.is-a.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pabloclimentsanfelix)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/pablo7843)
 
@@ -182,6 +160,6 @@ Este proyecto es el **Trabajo de Fin de Grado (TFG)** del ciclo formativo de **D
 
 <div align="center">
 
-`HARMONIIQ_SYSTEM: ONLINE` · `ENCRYPTION: AES-256` · `SESSIONS: SECURE`
+`HARMONIQ: ONLINE` · `AUTH: SUPABASE` · `i18n: ES | EN | VAL`
 
 </div>
