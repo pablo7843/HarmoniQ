@@ -1,0 +1,45 @@
+import { Link, NavLink, Route, Routes } from 'react-router'
+import { useI18n } from './i18n.tsx'
+import { LANGS } from './lang.ts'
+import { Home, NotFound, Soon } from './pages.tsx'
+import { Equalizer } from './PixelArt.tsx'
+
+export function App() {
+  const { t, lang, setLang } = useI18n()
+  return (
+    <>
+      <a className="skip" href="#main">
+        {t('skip')}
+      </a>
+      <header>
+        <Link className="brand" to="/">
+          <Equalizer /> HarmoniQ
+        </Link>
+        <nav>
+          <NavLink to="/" end>
+            {t('home')}
+          </NavLink>
+          <NavLink to="/search">{t('search')}</NavLink>
+          <NavLink to="/playlists">{t('playlists')}</NavLink>
+        </nav>
+        <div className="langs" role="group" aria-label={t('language')}>
+          {LANGS.map((code) => (
+            <button key={code} type="button" aria-pressed={code === lang} onClick={() => setLang(code)}>
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </header>
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/search" element={<Soon title="search" />} />
+          <Route path="/playlists" element={<Soon title="playlists" />} />
+          <Route path="/playlists/:id" element={<Soon title="playlist" />} />
+          <Route path="/track/:id" element={<Soon title="track" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </>
+  )
+}
