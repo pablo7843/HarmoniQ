@@ -201,6 +201,8 @@ textarea { font: inherit; min-width: 0; resize: vertical; background: var(--ink)
 .song strong, .player-song strong { font-weight: 400; color: var(--yellow); }
 .song span, .player-song span, small { color: var(--muted); font-size: 1.1rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 1rem; color: var(--teal); }
+/* 24 px como mínimo, para acertar con el dedo. */
+.song span a, .player-song span a, .links a { display: inline-block; min-width: 1.5rem; line-height: 1.5rem; }
 .song .equalizer { display: inline-flex; height: 1rem; }
 .credit { margin-top: 1.5rem; color: var(--muted); font-size: 1rem; }
 
