@@ -6,6 +6,7 @@ import { useTitle } from './pages.tsx'
 import { Icon } from './PixelArt.tsx'
 import { usePlayer } from './player.tsx'
 import { MAX_NAME, parseShare, shareQuery } from './playlists.ts'
+import { ShareLink } from './ShareLink.tsx'
 import { usePlaylists } from './store.tsx'
 import { TrackRow } from './TrackRow.tsx'
 
@@ -60,7 +61,6 @@ export function PlaylistPage() {
   const player = usePlayer()
   const navigate = useNavigate()
   const [renaming, setRenaming] = useState(false)
-  const [link, setLink] = useState<{ url: string; copied: boolean }>()
   const list = lists.find((item) => item.id === id)
   useTitle(list?.name ?? t('playlist'))
 
@@ -78,16 +78,6 @@ export function PlaylistPage() {
     event.preventDefault()
     dispatch({ type: 'rename', id: list.id, name: String(new FormData(event.currentTarget).get('name')) })
     setRenaming(false)
-    setLink(undefined)
-  }
-
-  const share = async () => {
-    const url = `${location.origin}/share?${shareQuery(list)}`
-    const copied = await navigator.clipboard.writeText(url).then(
-      () => true,
-      () => false,
-    )
-    setLink({ url, copied })
   }
 
   const remove = () => {
@@ -115,22 +105,15 @@ export function PlaylistPage() {
         <button type="button" className="button" disabled={!list.tracks.length} onClick={() => player.playAll(list.tracks)}>
           {t('playAll')}
         </button>
-        <button type="button" className="chip" disabled={!list.tracks.length} onClick={share}>
-          {t('share')}
-        </button>
         <button type="button" className="chip" onClick={() => setRenaming(true)}>
           {t('rename')}
         </button>
         <button type="button" className="chip" onClick={remove}>
           {t('delete')}
         </button>
+        {list.tracks.length > 0 && <Link to={`/mixtape?from=${list.id}`}>{t('toTape')}</Link>}
+        <ShareLink url={list.tracks.length ? `${location.origin}/share?${shareQuery(list)}` : null} label={t('share')} />
       </div>
-      {link && (
-        <div className="share">
-          <p role="status">{link.copied ? t('copied') : t('copyManual')}</p>
-          <input readOnly value={link.url} aria-label={t('share')} onFocus={(e) => e.target.select()} />
-        </div>
-      )}
       <StorageWarning />
       {list.tracks.length === 0 ? (
         <p className="status">
@@ -140,13 +123,13 @@ export function PlaylistPage() {
         <ol className="results">
           {list.tracks.map((track, i) => (
             <TrackRow key={track.id} tracks={list.tracks} index={i}>
-              <button type="button" className="icon" disabled={i === 0} aria-label={`${t('up')}: ${track.title}`} onClick={() => (dispatch({ type: 'move', id: list.id, trackId: track.id, delta: -1 }), setLink(undefined))}>
+              <button type="button" className="icon" disabled={i === 0} aria-label={`${t('up')}: ${track.title}`} onClick={() => dispatch({ type: 'move', id: list.id, trackId: track.id, delta: -1 })}>
                 <Icon name="up" />
               </button>
-              <button type="button" className="icon" disabled={i === list.tracks.length - 1} aria-label={`${t('down')}: ${track.title}`} onClick={() => (dispatch({ type: 'move', id: list.id, trackId: track.id, delta: 1 }), setLink(undefined))}>
+              <button type="button" className="icon" disabled={i === list.tracks.length - 1} aria-label={`${t('down')}: ${track.title}`} onClick={() => dispatch({ type: 'move', id: list.id, trackId: track.id, delta: 1 })}>
                 <Icon name="down" />
               </button>
-              <button type="button" className="icon" aria-label={`${t('removeSong')}: ${track.title}`} onClick={() => (dispatch({ type: 'remove', id: list.id, trackId: track.id }), setLink(undefined))}>
+              <button type="button" className="icon" aria-label={`${t('removeSong')}: ${track.title}`} onClick={() => dispatch({ type: 'remove', id: list.id, trackId: track.id })}>
                 <Icon name="close" />
               </button>
             </TrackRow>

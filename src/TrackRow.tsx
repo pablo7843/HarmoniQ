@@ -16,7 +16,7 @@ export function TrackRow({ tracks, index, children }: { tracks: Track[]; index: 
 
   return (
     <li className="panel" aria-current={isCurrent}>
-      <img src={track.art} alt="" width="64" height="64" loading="lazy" />
+      <img src={track.art || undefined} alt="" width="64" height="64" loading="lazy" />
       <div className="song">
         <strong>
           {track.title} {isPlaying && <Equalizer />}

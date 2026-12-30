@@ -108,7 +108,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             </ol>
           )}
           <div className="player-bar">
-            <img src={current.art} alt="" width="56" height="56" />
+            <img src={current.art || undefined} alt="" width="56" height="56" />
             <div className="player-song">
               <strong>{current.title}</strong>
               <span>

@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { AlbumPage, ArtistPage } from './Discography.tsx'
 import { useI18n } from './i18n.tsx'
 import { LANGS } from './lang.ts'
+import { GiftPage, MixtapeEditor } from './Mixtape.tsx'
 import { Home, NotFound } from './pages.tsx'
 import { Equalizer } from './PixelArt.tsx'
 import { PlayerProvider } from './player.tsx'
@@ -43,6 +44,7 @@ export function App() {
             <NavLink to="/search">{t('search')}</NavLink>
             <NavLink to="/map">{t('map')}</NavLink>
             <NavLink to="/playlists">{t('playlists')}</NavLink>
+            <NavLink to="/mixtape">{t('mixtape')}</NavLink>
           </nav>
           <div className="langs" role="group" aria-label={t('language')}>
             {LANGS.map((code) => (
@@ -62,6 +64,8 @@ export function App() {
             <Route path="/share" element={<Shared />} />
             <Route path="/artist/:id" element={<ArtistPage />} />
             <Route path="/album/:id" element={<AlbumPage />} />
+            <Route path="/mixtape" element={<MixtapeEditor />} />
+            <Route path="/tape" element={<GiftPage />} />
             <Route path="/track/:id" element={<TrackPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -45,7 +45,7 @@ export function playlistsReducer(lists: Playlist[], action: Action): Playlist[] 
 
 const isHttps = (value: unknown) => typeof value === 'string' && value.startsWith('https://')
 
-function isTrack(value: unknown): value is Track {
+export function isTrack(value: unknown): value is Track {
   const t = value as Track | null
   return (
     typeof t?.id === 'number' &&
@@ -74,23 +74,27 @@ export function parsePlaylists(raw: string | null): Playlist[] | null {
 
 // El enlace solo lleva nombre e identificadores: las canciones se piden a Apple,
 // así nadie puede colar direcciones propias en la lista de otro.
-// `c` es la tienda de la primera; las de otra llevan la suya delante: `1.2.JP3`.
+// `country` es la tienda de la primera; las de otra llevan la suya delante: `1.2.JP3`.
+export const formatSongs = (tracks: Track[], country: string) => tracks.map((track) => (storeOf(track) === country ? '' : storeOf(track)) + track.id).join('.')
+
+export function parseSongs(text: string, country: string): SongRef[] | null {
+  if (!/^[A-Z]{2}$/.test(country) || !/^([A-Z]{2})?\d{1,15}(\.([A-Z]{2})?\d{1,15})*$/.test(text)) return null
+  const songs = new Map(
+    text.split('.').map((part) => {
+      const id = Number(part.replace(/^[A-Z]{2}/, ''))
+      return [id, { id, country: /^[A-Z]{2}/.exec(part)?.[0] ?? country }]
+    }),
+  )
+  return [...songs.values()]
+}
+
 export function shareQuery(list: Playlist) {
   const country = list.tracks.length ? storeOf(list.tracks[0]) : 'US'
-  const ids = list.tracks.map((track) => (storeOf(track) === country ? '' : storeOf(track)) + track.id)
-  return new URLSearchParams({ n: list.name, c: country, ids: ids.join('.') }).toString()
+  return new URLSearchParams({ n: list.name, c: country, ids: formatSongs(list.tracks, country) }).toString()
 }
 
 export function parseShare(params: URLSearchParams): { name: string; songs: SongRef[] } | null {
   const name = clean(params.get('n') ?? '')
-  const country = params.get('c') ?? ''
-  const ids = params.get('ids') ?? ''
-  if (!name || !/^[A-Z]{2}$/.test(country) || !/^([A-Z]{2})?\d{1,15}(\.([A-Z]{2})?\d{1,15})*$/.test(ids)) return null
-  const songs = new Map(
-    ids.split('.').map((text) => {
-      const id = Number(text.replace(/^[A-Z]{2}/, ''))
-      return [id, { id, country: /^[A-Z]{2}/.exec(text)?.[0] ?? country }]
-    }),
-  )
-  return songs.size <= MAX_TRACKS ? { name, songs: [...songs.values()] } : null
+  const songs = parseSongs(params.get('ids') ?? '', params.get('c') ?? '')
+  return name && songs && songs.length <= MAX_TRACKS ? { name, songs } : null
 }
