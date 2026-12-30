@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import type { Track } from './itunes.ts'
 import { Icon } from './PixelArt.tsx'
@@ -106,9 +107,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             <div className="player-song">
               <strong>{current.title}</strong>
               <span>{current.artist}</span>
-              <a href={current.url} target="_blank" rel="noreferrer">
-                {t('listenApple')}
-              </a>
+              <div className="links">
+                <Link to={`/track/${current.id}`}>{t('lyrics')}</Link>
+                <a href={current.url} target="_blank" rel="noreferrer">
+                  {t('listenApple')}
+                </a>
+              </div>
             </div>
             <div className="controls">
               <button type="button" className="icon" aria-label={t('previous')} onClick={previous}>

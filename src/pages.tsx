@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from './i18n.tsx'
-import type { Key } from './lang.ts'
 import { Cassette } from './PixelArt.tsx'
 
 export function useTitle(title: string) {
@@ -33,18 +32,6 @@ export function Home() {
         ))}
       </ul>
     </>
-  )
-}
-
-/** Página pendiente: la fase 4 la sustituye. */
-export function Soon({ title }: { title: Key }) {
-  const { t } = useI18n()
-  useTitle(t(title))
-  return (
-    <section className="panel">
-      <h1>{t(title)}</h1>
-      <p>{t('soon')}</p>
-    </section>
   )
 }
 

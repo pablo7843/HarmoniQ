@@ -15,7 +15,6 @@ const es = {
   saveText: 'Listas en tu navegador, que puedes compartir con un enlace.',
   lyricsTitle: 'Lee',
   lyricsText: 'La letra junto a la canción.',
-  soon: 'En construcción. Vuelve pronto.',
   playlist: 'Playlist',
   track: 'Canción',
   notFound: 'Aquí no suena nada.',
@@ -64,6 +63,12 @@ const es = {
   saveShared: 'Guardar en mis playlists',
   missing: 'Algunas canciones ya no están disponibles.',
   badLink: 'El enlace no es válido.',
+  lyrics: 'Letra',
+  noTrack: 'Esta canción no está disponible.',
+  noLyrics: 'No hemos encontrado la letra de esta canción.',
+  instrumental: 'Es una pieza instrumental.',
+  lyricsError: 'No se ha podido pedir la letra. Recarga la página para volver a intentarlo.',
+  lyricsBy: 'Letra de',
 }
 
 export type Key = keyof typeof es
@@ -82,7 +87,6 @@ const en: Record<Key, string> = {
   saveText: 'Playlists in your browser that you can share with a link.',
   lyricsTitle: 'Read',
   lyricsText: 'The lyrics next to the song.',
-  soon: 'Under construction. Come back soon.',
   playlist: 'Playlist',
   track: 'Song',
   notFound: 'Nothing is playing here.',
@@ -131,6 +135,12 @@ const en: Record<Key, string> = {
   saveShared: 'Save to my playlists',
   missing: 'Some songs are no longer available.',
   badLink: 'The link is not valid.',
+  lyrics: 'Lyrics',
+  noTrack: 'This song is not available.',
+  noLyrics: 'We could not find the lyrics for this song.',
+  instrumental: 'This is an instrumental.',
+  lyricsError: 'The lyrics could not be loaded. Reload the page to try again.',
+  lyricsBy: 'Lyrics from',
 }
 
 const val: Record<Key, string> = {
@@ -147,7 +157,6 @@ const val: Record<Key, string> = {
   saveText: 'Llistes en el teu navegador, que pots compartir amb un enllaç.',
   lyricsTitle: 'Llig',
   lyricsText: 'La lletra al costat de la cançó.',
-  soon: 'En construcció. Torna prompte.',
   playlist: 'Playlist',
   track: 'Cançó',
   notFound: 'Ací no sona res.',
@@ -196,6 +205,12 @@ const val: Record<Key, string> = {
   saveShared: 'Guardar en les meues playlists',
   missing: 'Algunes cançons ja no estan disponibles.',
   badLink: 'L’enllaç no és vàlid.',
+  lyrics: 'Lletra',
+  noTrack: 'Esta cançó no està disponible.',
+  noLyrics: 'No hem trobat la lletra d’esta cançó.',
+  instrumental: 'És una peça instrumental.',
+  lyricsError: 'No s’ha pogut demanar la lletra. Recarrega la pàgina per a tornar-ho a provar.',
+  lyricsBy: 'Lletra de',
 }
 
 export const messages: Record<Lang, Record<Key, string>> = { es, en, val }

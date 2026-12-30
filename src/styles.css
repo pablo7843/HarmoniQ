@@ -96,7 +96,7 @@ h2 { color: var(--teal); font-size: 2rem; }
 .song > *, .player-song > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .song strong, .player-song strong { font-weight: 400; color: var(--yellow); }
 .song span, .player-song span, small { color: var(--muted); font-size: 1.1rem; }
-.song a, .player-song a { align-self: flex-start; max-width: 100%; font-size: 1rem; color: var(--teal); }
+.links { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 1rem; color: var(--teal); }
 .song .equalizer { display: inline-flex; height: 1rem; }
 .credit { margin-top: 1.5rem; color: var(--muted); font-size: 1rem; }
 
@@ -132,6 +132,13 @@ dialog { margin: auto; width: min(24rem, calc(100% - 2rem)); border: 0; color: v
 dialog::backdrop { background: rgb(11 7 22 / 0.8); }
 dialog ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
 .chip[aria-pressed='true'] { background: var(--teal); color: var(--ink); }
+
+/* Letra */
+.lyrics { margin-top: 2rem; }
+.words { white-space: pre-line; margin-top: 1rem; }
+.results.toolbar { margin-top: 1.5rem; }
+/* En su propia página, el enlace a la letra sobra. */
+.results.toolbar .links a[href^='/track/'] { display: none; }
 
 /* En móvil la barra de tiempo baja a su fila y los botones caben en una. */
 @media (max-width: 40rem) {

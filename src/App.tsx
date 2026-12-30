@@ -1,11 +1,12 @@
 import { Link, NavLink, Route, Routes } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import { LANGS } from './lang.ts'
-import { Home, NotFound, Soon } from './pages.tsx'
+import { Home, NotFound } from './pages.tsx'
 import { Equalizer } from './PixelArt.tsx'
 import { PlayerProvider } from './player.tsx'
 import { PlaylistPage, Playlists, Shared } from './Playlists.tsx'
 import { Search } from './Search.tsx'
+import { TrackPage } from './TrackPage.tsx'
 import { PlaylistsProvider } from './store.tsx'
 
 export function App() {
@@ -42,7 +43,7 @@ export function App() {
             <Route path="/playlists" element={<Playlists />} />
             <Route path="/playlists/:id" element={<PlaylistPage />} />
             <Route path="/share" element={<Shared />} />
-            <Route path="/track/:id" element={<Soon title="track" />} />
+            <Route path="/track/:id" element={<TrackPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

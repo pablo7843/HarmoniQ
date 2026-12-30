@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import type { Track } from './itunes.ts'
 import { Equalizer, Icon } from './PixelArt.tsx'
@@ -22,9 +23,12 @@ export function TrackRow({ tracks, index, children }: { tracks: Track[]; index: 
         <span>
           {track.artist} · {track.album}
         </span>
-        <a href={track.url} target="_blank" rel="noreferrer">
-          {t('listenApple')}
-        </a>
+        <div className="links">
+          <Link to={`/track/${track.id}`}>{t('lyrics')}</Link>
+          <a href={track.url} target="_blank" rel="noreferrer">
+            {t('listenApple')}
+          </a>
+        </div>
       </div>
       <div className="actions">
         <button type="button" className="icon main" aria-label={`${isPlaying ? t('pause') : t('play')}: ${track.title}`} onClick={() => player.play(tracks, index)}>
