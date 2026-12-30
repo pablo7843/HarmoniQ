@@ -4,6 +4,7 @@ import { useI18n } from './i18n.tsx'
 import type { Track } from './itunes.ts'
 import { Icon } from './PixelArt.tsx'
 import { emptyQueue, queueReducer } from './queue.ts'
+import { SaveButton } from './SaveButton.tsx'
 
 type PlayerApi = {
   current: Track | undefined
@@ -13,6 +14,8 @@ type PlayerApi = {
   add: (track: Track) => void
   /** Empieza la lista desde el principio. */
   playAll: (tracks: Track[]) => void
+  /** Segundo por el que va; es una función para no repintar todo con cada avance. */
+  time: () => number
 }
 
 const Player = createContext<PlayerApi | null>(null)
@@ -70,6 +73,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     play: (tracks, index) => (tracks[index].id === current?.id ? toggle() : dispatch({ type: 'play', tracks, index })),
     add: (track) => dispatch({ type: 'add', track }),
     playAll: (tracks) => dispatch({ type: 'play', tracks, index: 0 }),
+    time: () => audio.current?.currentTime ?? 0,
   }
 
   return (
@@ -125,6 +129,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
                 <Icon name="next" />
               </button>
             </div>
+            <SaveButton track={current} />
             <div className="seek">
               <span>{clock(time)}</span>
               <input type="range" min="0" max={duration} step="0.1" value={time} aria-label={t('position')} aria-valuetext={clock(time)} onChange={(e) => (audio.current!.currentTime = Number(e.target.value))} />

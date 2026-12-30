@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import { lookupTracks, type Track } from './itunes.ts'
@@ -6,23 +5,7 @@ import { findLyrics, type Lyrics } from './lrclib.ts'
 import { useTitle } from './pages.tsx'
 import { SaveButton } from './SaveButton.tsx'
 import { TrackRow } from './TrackRow.tsx'
-
-type State<T> = { key: string; value?: T; error?: boolean }
-
-/** Pide algo cada vez que cambia `key`; `null` como `load` es no pedir nada. */
-function useRequest<T>(key: string, load: ((signal: AbortSignal) => Promise<T>) | null) {
-  const [state, setState] = useState<State<T>>()
-  useEffect(() => {
-    if (!load) return
-    const abort = new AbortController()
-    load(AbortSignal.any([abort.signal, AbortSignal.timeout(20_000)])).then(
-      (value) => setState({ key, value }),
-      () => abort.signal.aborted || setState({ key, error: true }),
-    )
-    return () => abort.abort()
-  }, [key])
-  return state?.key === key ? state : undefined
-}
+import { useRequest } from './useRequest.ts'
 
 export function TrackPage() {
   const { t, lang } = useI18n()

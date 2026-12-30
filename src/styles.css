@@ -59,7 +59,7 @@ button, .button { font: inherit; border: 0; cursor: pointer; box-shadow: var(--f
 .button:hover { background: var(--yellow); }
 .button:active { transform: translateY(2px); }
 
-main { max-width: 60rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.5rem; }
+main { max-width: 64rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.5rem; }
 h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: 1.1; color: var(--yellow); text-shadow: 4px 4px 0 var(--ink); }
 h1, h2 { font-weight: 400; }
 h2 { color: var(--teal); font-size: 2rem; }
@@ -68,7 +68,6 @@ h2 { color: var(--teal); font-size: 2rem; }
 .hero p { max-width: 32rem; }
 .cassette { width: min(100%, 20rem); animation: bob 2s steps(2) infinite; }
 
-.features { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 4rem; }
 .panel { background: var(--panel); padding: 1.5rem; box-shadow: var(--frame); }
 
 .equalizer { display: flex; align-items: flex-end; gap: 3px; height: 1.4rem; }
@@ -86,6 +85,27 @@ h2 { color: var(--teal); font-size: 2rem; }
 
 .notice { font-size: 2rem; text-align: center; margin-bottom: 1.5rem; }
 main:focus { outline: none; }
+
+/* Gramola */
+.jukebox { display: grid; gap: 2.5rem; }
+.machine { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+/* Tamaños múltiplos exactos del dibujo, para que todos los píxeles midan lo mismo. */
+.machine canvas { width: 300px; image-rendering: pixelated; cursor: pointer; }
+.menu h1 { font-size: clamp(3rem, 8vw, 4rem); }
+.menu h2 { margin-top: 1rem; }
+.strips { list-style: none; margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; align-content: start; }
+.strips li { display: grid; min-width: 0; }
+.strip { position: relative; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; padding: 0.25rem 0.6rem; background: var(--text); color: var(--ink); text-align: left; line-height: 1.15; }
+.strip b { grid-row: span 2; align-self: center; width: 1.6rem; font-weight: 400; font-size: 1.6rem; color: #a3305f; }
+.strip > :not(b) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.strip small { color: #5b4a86; border-top: 2px solid var(--pink); }
+.strip:hover, .strips [aria-current='true'] .strip { background: var(--yellow); }
+.strip:active { transform: translateY(2px); }
+@media (min-width: 64rem) {
+  .jukebox { grid-template-columns: 450px minmax(0, 1fr); }
+  .machine canvas { width: 450px; }
+  .machine { position: sticky; top: 1rem; align-self: start; }
+}
 
 /* Búsqueda */
 .search { display: flex; gap: 1rem; margin-top: 1.5rem; }
@@ -145,10 +165,15 @@ dialog ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin-
 
 /* En móvil la barra de tiempo baja a su fila y los botones caben en una. */
 @media (max-width: 40rem) {
-  .player-bar { gap: 0.6rem 0.75rem; }
-  .player-song { flex-basis: calc(100% - 72px); }
-  .controls { margin-right: auto; }
-  .seek { order: 1; flex-basis: 100%; }
+  header { padding-block: 0.75rem; }
+  .brand { margin-right: auto; }
+  nav { order: 1; flex-basis: 100%; }
+  .player-bar { gap: 0.6rem 0.5rem; }
+  .player-bar > * { order: 1; }
+  .player-bar > img, .player-bar > .player-song, .player-bar > :last-child { order: 0; }
+  .player-song { flex-basis: calc(100% - 72px - 3.5rem); }
+  .controls { gap: 0.5rem; margin-right: auto; }
+  .player-bar > .seek { order: 2; flex-basis: 100%; }
   .queue { max-height: 30vh; }
   .results li { gap: 0.6rem; }
   .results img { width: 48px; height: 48px; }

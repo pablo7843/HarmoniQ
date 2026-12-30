@@ -50,3 +50,38 @@ export async function lookupTracks(ids: number[], country: string, signal: Abort
   const found = new Map(parseTracks(await response.json()).map((track) => [track.id, track]))
   return ids.flatMap((id) => found.get(id) ?? [])
 }
+
+type Label = { label?: unknown }
+type Entry = Partial<Record<'im:name' | 'im:artist' | 'im:collection' | 'im:image' | 'id' | 'link', unknown>>
+
+const text = (value: unknown) => String((value as Label | undefined)?.label ?? '')
+const list = (value: unknown) => (Array.isArray(value) ? value : value ? [value] : [])
+
+/** Los éxitos vienen en otro formato que las búsquedas, pero traen lo mismo. */
+export function parseChart(body: unknown): Track[] {
+  const feed = (body as { feed?: { entry?: unknown } } | null)?.feed
+  if (!feed) throw new Error('Lista de éxitos no reconocida')
+  return list(feed.entry).flatMap((entry: Entry) => {
+    const id = Number((entry.id as { attributes?: Record<string, unknown> } | undefined)?.attributes?.['im:id'])
+    const links = list(entry.link) as { attributes?: { rel?: unknown; href?: unknown } }[]
+    const preview = https(links.find((link) => link.attributes?.rel === 'enclosure')?.attributes?.href)
+    const url = https(text(entry.id))
+    const title = text(entry['im:name'])
+    if (!Number.isSafeInteger(id) || !title || !preview || !url) return []
+    return {
+      id,
+      title,
+      artist: text(entry['im:artist']),
+      album: text((entry['im:collection'] as Entry | undefined)?.['im:name']),
+      art: https(text(list(entry['im:image']).at(-1))).replace('170x170bb', '200x200bb'),
+      preview,
+      url,
+    }
+  })
+}
+
+export async function topTracks(country: string, signal: AbortSignal) {
+  const response = await fetch(`https://itunes.apple.com/${country.toLowerCase()}/rss/topsongs/limit=20/json`, { signal })
+  if (!response.ok) throw new Error(`iTunes respondió ${response.status}`)
+  return parseChart(await response.json())
+}
