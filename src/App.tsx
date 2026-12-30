@@ -9,6 +9,7 @@ import { PlaylistPage, Playlists, Shared } from './Playlists.tsx'
 import { Search } from './Search.tsx'
 import { TrackPage } from './TrackPage.tsx'
 import { PlaylistsProvider } from './store.tsx'
+import { WorldMap } from './WorldMap.tsx'
 
 export function App() {
   const { t, lang, setLang } = useI18n()
@@ -39,6 +40,7 @@ export function App() {
               {t('home')}
             </NavLink>
             <NavLink to="/search">{t('search')}</NavLink>
+            <NavLink to="/map">{t('map')}</NavLink>
             <NavLink to="/playlists">{t('playlists')}</NavLink>
           </nav>
           <div className="langs" role="group" aria-label={t('language')}>
@@ -53,6 +55,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
+            <Route path="/map" element={<WorldMap />} />
             <Route path="/playlists" element={<Playlists />} />
             <Route path="/playlists/:id" element={<PlaylistPage />} />
             <Route path="/share" element={<Shared />} />

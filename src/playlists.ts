@@ -1,4 +1,4 @@
-import type { Track } from './itunes.ts'
+import { storeOf, type SongRef, type Track } from './itunes.ts'
 
 export type Playlist = { id: string; name: string; tracks: Track[] }
 
@@ -73,15 +73,23 @@ export function parsePlaylists(raw: string | null): Playlist[] | null {
 
 // El enlace solo lleva nombre e identificadores: las canciones se piden a Apple,
 // así nadie puede colar direcciones propias en la lista de otro.
-export function shareQuery(list: Playlist, country: string) {
-  return new URLSearchParams({ n: list.name, c: country, ids: list.tracks.map((t) => t.id).join('.') }).toString()
+// `c` es la tienda de la primera; las de otra llevan la suya delante: `1.2.JP3`.
+export function shareQuery(list: Playlist) {
+  const country = list.tracks.length ? storeOf(list.tracks[0]) : 'US'
+  const ids = list.tracks.map((track) => (storeOf(track) === country ? '' : storeOf(track)) + track.id)
+  return new URLSearchParams({ n: list.name, c: country, ids: ids.join('.') }).toString()
 }
 
-export function parseShare(params: URLSearchParams) {
+export function parseShare(params: URLSearchParams): { name: string; songs: SongRef[] } | null {
   const name = clean(params.get('n') ?? '')
   const country = params.get('c') ?? ''
   const ids = params.get('ids') ?? ''
-  if (!name || !/^[A-Z]{2}$/.test(country) || !/^\d{1,15}(\.\d{1,15})*$/.test(ids)) return null
-  const list = [...new Set(ids.split('.').map(Number))]
-  return list.length <= MAX_TRACKS ? { name, country, ids: list } : null
+  if (!name || !/^[A-Z]{2}$/.test(country) || !/^([A-Z]{2})?\d{1,15}(\.([A-Z]{2})?\d{1,15})*$/.test(ids)) return null
+  const songs = new Map(
+    ids.split('.').map((text) => {
+      const id = Number(text.replace(/^[A-Z]{2}/, ''))
+      return [id, { id, country: /^[A-Z]{2}/.exec(text)?.[0] ?? country }]
+    }),
+  )
+  return songs.size <= MAX_TRACKS ? { name, songs: [...songs.values()] } : null
 }

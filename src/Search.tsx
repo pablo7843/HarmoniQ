@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
+import { storeFor } from './countries.ts'
 import { useI18n } from './i18n.tsx'
 import { searchTracks, type Track } from './itunes.ts'
 import { useTitle } from './pages.tsx'
@@ -12,7 +13,7 @@ export function Search() {
   const { t, lang } = useI18n()
   const [params, setParams] = useSearchParams()
   const term = params.get('q')?.trim() ?? ''
-  const country = lang === 'en' ? 'US' : 'ES'
+  const country = storeFor(lang)
   const [attempt, setAttempt] = useState(0)
   const request = `${country}|${attempt}|${term}`
   const [result, setResult] = useState<{ request: string; tracks: Track[] | null }>()

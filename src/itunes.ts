@@ -42,14 +42,29 @@ export async function searchTracks(term: string, country: string, signal: AbortS
   return parseTracks(await response.json())
 }
 
-/** Las canciones de un enlace compartido, en su orden. Las que Apple ya no tenga faltan. */
-export async function lookupTracks(ids: number[], country: string, signal: AbortSignal) {
-  const query = new URLSearchParams({ id: ids.join(','), country })
-  const response = await fetch(`https://itunes.apple.com/lookup?${query}`, { signal })
-  if (!response.ok) throw new Error(`iTunes respondió ${response.status}`)
-  const found = new Map(parseTracks(await response.json()).map((track) => [track.id, track]))
-  return ids.flatMap((id) => found.get(id) ?? [])
+/** Una canción puede estar en la tienda de un país y no en la de otro. */
+export type SongRef = { id: number; country: string }
+
+/** Las canciones pedidas, en su orden. Las que Apple ya no tenga faltan. */
+export async function lookupTracks(songs: SongRef[], signal: AbortSignal) {
+  const stores = new Set(songs.map((song) => song.country))
+  const found = new Map<number, Track>()
+  await Promise.all(
+    [...stores].map(async (country) => {
+      const ids = songs.filter((song) => song.country === country).map((song) => song.id)
+      const query = new URLSearchParams({ id: ids.join(','), country })
+      const response = await fetch(`https://itunes.apple.com/lookup?${query}`, { signal })
+      if (!response.ok) throw new Error(`iTunes respondió ${response.status}`)
+      for (const track of parseTracks(await response.json())) found.set(track.id, track)
+    }),
+  )
+  return songs.flatMap(({ id }) => found.get(id) ?? [])
 }
+
+/** La tienda de la que salió: va en su enlace. Los que no dicen país son de Estados Unidos. */
+export const storeOf = (track: Track) => (/^https:\/\/[a-z]+\.apple\.com\/([a-z]{2})\//.exec(track.url)?.[1] ?? 'us').toUpperCase()
+
+export const trackPath = (track: Track) => `/track/${track.id}?c=${storeOf(track)}`
 
 type Label = { label?: unknown }
 type Entry = Partial<Record<'im:name' | 'im:artist' | 'im:collection' | 'im:image' | 'id' | 'link', unknown>>

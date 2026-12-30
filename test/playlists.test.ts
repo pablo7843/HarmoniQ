@@ -33,12 +33,21 @@ test('lo guardado se valida', () => {
   assert.deepEqual(ids(parsePlaylists(stored)!), [1])
 })
 
-test('el enlace compartido va y vuelve', () => {
-  const share = parseShare(new URLSearchParams(shareQuery(run(create)[0], 'ES')))
-  assert.deepEqual(share, { name: 'Mía', country: 'ES', ids: [1, 2, 3] })
+test('el enlace compartido va y vuelve, con cada canción en su tienda', () => {
+  const from = (id: number, store: string) => ({ ...track(id), url: `https://music.apple.com/${store}/album/x/1?i=${id}` })
+  const query = shareQuery({ id: 'x', name: 'Mía', tracks: [from(1, 'es'), from(2, 'jp'), from(3, 'es')] })
+  assert.match(query, /ids=1\.JP2\.3$/)
+  assert.deepEqual(parseShare(new URLSearchParams(query)), {
+    name: 'Mía',
+    songs: [{ id: 1, country: 'ES' }, { id: 2, country: 'JP' }, { id: 3, country: 'ES' }],
+  })
+})
+
+test('los enlaces de la versión anterior siguen valiendo', () => {
+  assert.deepEqual(parseShare(new URLSearchParams('n=a&c=ES&ids=1.2'))?.songs, [{ id: 1, country: 'ES' }, { id: 2, country: 'ES' }])
 })
 
 test('un enlace manipulado se rechaza', () => {
-  for (const query of ['', 'n=a&c=ES&ids=1.x', 'n=a&c=es&ids=1', 'c=ES&ids=1', `n=a&c=ES&ids=${Array.from({ length: 201 }, (_, i) => i).join('.')}`])
+  for (const query of ['', 'n=a&c=ES&ids=1.x', 'n=a&c=ES&ids=JPN1', 'n=a&c=es&ids=1', 'c=ES&ids=1', `n=a&c=ES&ids=${Array.from({ length: 201 }, (_, i) => i).join('.')}`])
     assert.equal(parseShare(new URLSearchParams(query)), null)
 })

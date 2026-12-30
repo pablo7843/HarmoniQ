@@ -1,4 +1,5 @@
-import { useParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
+import { storeFor } from './countries.ts'
 import { useI18n } from './i18n.tsx'
 import { lookupTracks, type Track } from './itunes.ts'
 import { findLyrics, type Lyrics } from './lrclib.ts'
@@ -11,9 +12,11 @@ export function TrackPage() {
   const { t, lang } = useI18n()
   const { id = '' } = useParams()
   const valid = /^\d{1,15}$/.test(id)
-  const country = lang === 'en' ? 'US' : 'ES'
+  const [params] = useSearchParams()
+  const asked = params.get('c')
+  const country = asked && /^[A-Z]{2}$/.test(asked) ? asked : storeFor(lang)
 
-  const song = useRequest<Track[]>(`${country}|${id}`, valid ? (signal) => lookupTracks([Number(id)], country, signal) : null)
+  const song = useRequest<Track[]>(`${country}|${id}`, valid ? (signal) => lookupTracks([{ id: Number(id), country }], signal) : null)
   const track = song?.value?.[0]
   const lyrics = useRequest<Lyrics | null>(String(track?.id), track ? (signal) => findLyrics(track, signal) : null)
   useTitle(track?.title ?? t('track'))

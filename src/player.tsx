@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from './i18n.tsx'
-import type { Track } from './itunes.ts'
+import { trackPath, type Track } from './itunes.ts'
 import { Icon } from './PixelArt.tsx'
 import { emptyQueue, queueReducer } from './queue.ts'
 import { SaveButton } from './SaveButton.tsx'
@@ -112,7 +112,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
               <strong>{current.title}</strong>
               <span>{current.artist}</span>
               <div className="links">
-                <Link to={`/track/${current.id}`}>{t('lyrics')}</Link>
+                <Link to={trackPath(current)}>{t('lyrics')}</Link>
                 <a href={current.url} target="_blank" rel="noreferrer">
                   {t('listenApple')}
                 </a>

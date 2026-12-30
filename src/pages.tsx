@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { countryName, hasChart, pickCountry } from './countries.ts'
 import { useI18n } from './i18n.tsx'
 import { topTracks } from './itunes.ts'
 import { Jukebox } from './Jukebox.tsx'
+import { readLocal, writeLocal } from './local.ts'
 import { Cassette } from './PixelArt.tsx'
 import { useRequest } from './useRequest.ts'
 
@@ -15,17 +17,25 @@ export function useTitle(title: string) {
 export function Home() {
   const { t, lang } = useI18n()
   useTitle(t('home'))
-  const country = lang === 'en' ? 'US' : 'ES'
+  const [params] = useSearchParams()
+  const asked = params.get('c')
+  const country = hasChart(asked) ? asked : pickCountry(readLocal('country'), lang, navigator.languages)
+  // Lo elegido en el mapa se recuerda para la próxima visita.
+  useEffect(() => {
+    if (hasChart(asked)) writeLocal('country', asked)
+  }, [asked])
   const chart = useRequest(country, (signal) => topTracks(country, signal))
-  const place = new Intl.DisplayNames(lang === 'val' ? 'ca' : lang, { type: 'region' }).of(country)
   return (
     <>
       <Jukebox tracks={chart?.value ?? []}>
         <h1>HarmoniQ</h1>
         <p>{t('tagline')}</p>
         <h2>
-          {t('chart')} · {place}
+          {t('chart')} · {countryName(country, lang)}
         </h2>
+        <p>
+          <Link to="/map">{t('changeCountry')}</Link>
+        </p>
         <p role="status">
           {!chart && t('loadingChart')}
           {(chart?.error || chart?.value?.length === 0) && t('chartError')}

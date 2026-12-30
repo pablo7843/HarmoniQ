@@ -54,7 +54,7 @@ export function Playlists() {
 }
 
 export function PlaylistPage() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const { id } = useParams()
   const { lists, dispatch } = usePlaylists()
   const player = usePlayer()
@@ -82,7 +82,7 @@ export function PlaylistPage() {
   }
 
   const share = async () => {
-    const url = `${location.origin}/share?${shareQuery(list, lang === 'en' ? 'US' : 'ES')}`
+    const url = `${location.origin}/share?${shareQuery(list)}`
     const copied = await navigator.clipboard.writeText(url).then(
       () => true,
       () => false,
@@ -171,7 +171,7 @@ export function Shared() {
   useEffect(() => {
     if (!share) return
     const abort = new AbortController()
-    lookupTracks(share.ids, share.country, abort.signal).then(
+    lookupTracks(share.songs, abort.signal).then(
       (tracks) => setResult({ query, tracks }),
       () => abort.signal.aborted || setResult({ query, tracks: null }),
     )
@@ -194,7 +194,7 @@ export function Shared() {
       <p className="status" role="status">
         {tracks === undefined && t('loading')}
         {tracks === null && t('searchError')}
-        {tracks && tracks.length < share.ids.length && t('missing')}
+        {tracks && tracks.length < share.songs.length && t('missing')}
       </p>
       {tracks && tracks.length > 0 && (
         <>

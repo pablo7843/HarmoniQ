@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from './i18n.tsx'
-import type { Track } from './itunes.ts'
+import { trackPath, type Track } from './itunes.ts'
 import { Equalizer, Icon } from './PixelArt.tsx'
 import { usePlayer } from './player.tsx'
 
@@ -24,7 +24,7 @@ export function TrackRow({ tracks, index, children }: { tracks: Track[]; index: 
           {track.artist} · {track.album}
         </span>
         <div className="links">
-          <Link to={`/track/${track.id}`}>{t('lyrics')}</Link>
+          <Link to={trackPath(track)}>{t('lyrics')}</Link>
           <a href={track.url} target="_blank" rel="noreferrer">
             {t('listenApple')}
           </a>
