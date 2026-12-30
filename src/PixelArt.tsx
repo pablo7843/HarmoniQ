@@ -47,3 +47,20 @@ export function Equalizer() {
     </span>
   )
 }
+
+const ICONS = {
+  play: 'M2 1h1v1h2v1h1v1h1v2H6v1H5v1H3v1H2z',
+  pause: 'M1 1h2v7H1zM5 1h2v7H5z',
+  previous: 'M1 1h1v7H1zM7 1v7H6V7H5V6H4V5H3V4h1V3h1V2h1V1z',
+  next: 'M6 1h1v7H6zM1 1h1v1h1v1h1v1h1v1H4v1H3v1H2v1H1z',
+  add: 'M3 1h2v2h2v2H5v2H3V5H1V3h2z',
+  close: 'M1 1h2v1h1v1h1V2h1V1h1v2H6v1H5v1h1v1h1v2H5V7H4V6H3v1H2v1H1V6h1V5h1V4H2V3H1z',
+}
+
+export function Icon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg viewBox="0 0 8 9" width="16" height="18" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+      <path d={ICONS[name]} />
+    </svg>
+  )
+}

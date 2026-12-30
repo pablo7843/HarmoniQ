@@ -3,11 +3,13 @@ import { useI18n } from './i18n.tsx'
 import { LANGS } from './lang.ts'
 import { Home, NotFound, Soon } from './pages.tsx'
 import { Equalizer } from './PixelArt.tsx'
+import { PlayerProvider } from './player.tsx'
+import { Search } from './Search.tsx'
 
 export function App() {
   const { t, lang, setLang } = useI18n()
   return (
-    <>
+    <PlayerProvider>
       <a className="skip" href="#main">
         {t('skip')}
       </a>
@@ -33,13 +35,13 @@ export function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/search" element={<Soon title="search" />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/playlists" element={<Soon title="playlists" />} />
           <Route path="/playlists/:id" element={<Soon title="playlist" />} />
           <Route path="/track/:id" element={<Soon title="track" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-    </>
+    </PlayerProvider>
   )
 }

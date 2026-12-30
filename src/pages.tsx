@@ -4,7 +4,7 @@ import { useI18n } from './i18n.tsx'
 import type { Key } from './lang.ts'
 import { Cassette } from './PixelArt.tsx'
 
-function useTitle(title: string) {
+export function useTitle(title: string) {
   useEffect(() => {
     document.title = `${title} · HarmoniQ`
   }, [title])
@@ -36,7 +36,7 @@ export function Home() {
   )
 }
 
-/** Página pendiente: las fases 2 a 4 la sustituyen. */
+/** Página pendiente: las fases 3 y 4 la sustituyen. */
 export function Soon({ title }: { title: Key }) {
   const { t } = useI18n()
   useTitle(t(title))
