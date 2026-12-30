@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router'
+import { storeFor } from './countries.ts'
+import { useI18n } from './i18n.tsx'
 
 type State<T> = { key: string; value?: T; error?: boolean }
 
@@ -15,4 +18,12 @@ export function useRequest<T>(key: string, load: ((signal: AbortSignal) => Promi
     return () => abort.abort()
   }, [key])
   return state?.key === key ? state : undefined
+}
+
+/** La tienda que pide el enlace (`?c=JP`) o, si no dice, la del idioma. */
+export function useStore() {
+  const { lang } = useI18n()
+  const [params] = useSearchParams()
+  const asked = params.get('c')
+  return asked && /^[A-Z]{2}$/.test(asked) ? asked : storeFor(lang)
 }

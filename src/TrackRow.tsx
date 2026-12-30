@@ -4,6 +4,7 @@ import { useI18n } from './i18n.tsx'
 import { trackPath, type Track } from './itunes.ts'
 import { Equalizer, Icon } from './PixelArt.tsx'
 import { usePlayer } from './player.tsx'
+import { AlbumLink, ArtistLink } from './TrackLinks.tsx'
 
 /** Fila de canción común a la búsqueda y a las playlists; `children` son sus botones propios. */
 export function TrackRow({ tracks, index, children }: { tracks: Track[]; index: number; children?: ReactNode }) {
@@ -21,7 +22,9 @@ export function TrackRow({ tracks, index, children }: { tracks: Track[]; index: 
           {track.title} {isPlaying && <Equalizer />}
         </strong>
         <span>
-          {track.artist} · {track.album}
+          <ArtistLink track={track} />
+          {track.album && ' · '}
+          <AlbumLink track={track} />
         </span>
         <div className="links">
           <Link to={trackPath(track)}>{t('lyrics')}</Link>

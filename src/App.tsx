@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { AlbumPage, ArtistPage } from './Discography.tsx'
 import { useI18n } from './i18n.tsx'
 import { LANGS } from './lang.ts'
 import { Home, NotFound } from './pages.tsx'
@@ -59,6 +60,8 @@ export function App() {
             <Route path="/playlists" element={<Playlists />} />
             <Route path="/playlists/:id" element={<PlaylistPage />} />
             <Route path="/share" element={<Shared />} />
+            <Route path="/artist/:id" element={<ArtistPage />} />
+            <Route path="/album/:id" element={<AlbumPage />} />
             <Route path="/track/:id" element={<TrackPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

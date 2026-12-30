@@ -49,6 +49,7 @@ function isTrack(value: unknown): value is Track {
   const t = value as Track | null
   return (
     typeof t?.id === 'number' &&
+    ['number', 'undefined'].includes(typeof t.artistId) &&
     [t.title, t.artist, t.album, t.art].every((text) => typeof text === 'string') &&
     isHttps(t.preview) &&
     isHttps(t.url)

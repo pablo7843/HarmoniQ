@@ -5,6 +5,7 @@ import { trackPath, type Track } from './itunes.ts'
 import { Icon } from './PixelArt.tsx'
 import { emptyQueue, queueReducer } from './queue.ts'
 import { SaveButton } from './SaveButton.tsx'
+import { AlbumLink, ArtistLink } from './TrackLinks.tsx'
 
 type PlayerApi = {
   current: Track | undefined
@@ -110,9 +111,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             <img src={current.art} alt="" width="56" height="56" />
             <div className="player-song">
               <strong>{current.title}</strong>
-              <span>{current.artist}</span>
+              <span>
+                <ArtistLink track={current} />
+              </span>
               <div className="links">
                 <Link to={trackPath(current)}>{t('lyrics')}</Link>
+                <AlbumLink track={current}>{t('album')}</AlbumLink>
                 <a href={current.url} target="_blank" rel="noreferrer">
                   {t('listenApple')}
                 </a>

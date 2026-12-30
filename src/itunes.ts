@@ -2,6 +2,8 @@ export type Track = {
   id: number
   title: string
   artist: string
+  /** Falta en las playlists guardadas antes de que existieran las páginas de artista. */
+  artistId?: number
   album: string
   art: string
   preview: string
@@ -10,9 +12,10 @@ export type Track = {
 
 type Result = Partial<Record<'trackName' | 'artistName' | 'collectionName' | 'artworkUrl100' | 'previewUrl' | 'trackViewUrl', unknown>> & {
   trackId?: unknown
+  artistId?: unknown
 }
 
-const https = (value: unknown) => (typeof value === 'string' && value.startsWith('https://') ? value : '')
+export const https = (value: unknown) => (typeof value === 'string' && value.startsWith('https://') ? value : '')
 
 /** La respuesta es de fuera: solo pasan las canciones con fragmento y con enlace a Apple. */
 export function parseTracks(body: unknown): Track[] {
@@ -26,6 +29,7 @@ export function parseTracks(body: unknown): Track[] {
       id: r.trackId,
       title: r.trackName,
       artist: String(r.artistName ?? ''),
+      ...(typeof r.artistId === 'number' && { artistId: r.artistId }),
       album: String(r.collectionName ?? ''),
       art: https(r.artworkUrl100).replace('100x100bb', '200x200bb'),
       preview,
@@ -65,6 +69,11 @@ export async function lookupTracks(songs: SongRef[], signal: AbortSignal) {
 export const storeOf = (track: Track) => (/^https:\/\/[a-z]+\.apple\.com\/([a-z]{2})\//.exec(track.url)?.[1] ?? 'us').toUpperCase()
 
 export const trackPath = (track: Track) => `/track/${track.id}?c=${storeOf(track)}`
+export const artistPath = (track: Track) => track.artistId && `/artist/${track.artistId}?c=${storeOf(track)}`
+
+/** El disco también va en el enlace: `/album/nombre/123?i=456`. */
+export const albumOf = (track: Track) => /\/album\/(?:[^/]+\/)?(\d+)/.exec(track.url)?.[1]
+export const albumPath = (track: Track) => albumOf(track) && `/album/${albumOf(track)}?c=${storeOf(track)}`
 
 type Label = { label?: unknown }
 type Entry = Partial<Record<'im:name' | 'im:artist' | 'im:collection' | 'im:image' | 'id' | 'link', unknown>>
@@ -82,11 +91,13 @@ export function parseChart(body: unknown): Track[] {
     const preview = https(links.find((link) => link.attributes?.rel === 'enclosure')?.attributes?.href)
     const url = https(text(entry.id))
     const title = text(entry['im:name'])
+    const artistId = /\/(\d+)(\?|$)/.exec(https((entry['im:artist'] as { attributes?: { href?: unknown } } | undefined)?.attributes?.href))?.[1]
     if (!Number.isSafeInteger(id) || !title || !preview || !url) return []
     return {
       id,
       title,
       artist: text(entry['im:artist']),
+      ...(artistId && { artistId: Number(artistId) }),
       album: text((entry['im:collection'] as Entry | undefined)?.['im:name']),
       art: https(text(list(entry['im:image']).at(-1))).replace('170x170bb', '200x200bb'),
       preview,

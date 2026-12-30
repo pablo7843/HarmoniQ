@@ -81,6 +81,8 @@ h2 { color: var(--teal); font-size: 2rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .cassette, .equalizer i { animation: none; }
+  .sleeve.spinning::before { animation: none; }
+  .sleeve::before { transition: none; }
   .map .chosen { animation: none; fill: var(--text); }
 }
 
@@ -123,6 +125,30 @@ main:focus { outline: none; }
 .pointed { margin-top: 1rem; color: var(--yellow); font-size: 2rem; text-align: center; }
 select { font: inherit; min-width: 0; max-width: 100%; background: var(--ink); color: var(--text); border: 0; padding: 0.5rem 1rem; box-shadow: var(--frame); }
 @keyframes here { to { fill: var(--text); } }
+
+/* Estantería: cada fila mide --row y el fondo repite una balda por fila, también donde no hay disco. */
+.shelf { --size: 100px; --row: calc(var(--size) + 7.5rem); list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--size) + 1.75rem), 1fr)); grid-auto-rows: var(--row); margin: 0.5rem 0 2.5rem; background: linear-gradient(transparent calc(var(--size) + 1.5rem), #a5673f 0 calc(var(--size) + 1.5rem + 8px), var(--ink) 0 calc(var(--size) + 1.5rem + 12px), transparent 0) 0 0 / 100% var(--row); }
+.shelf a { display: block; height: 100%; padding: 1.5rem 0.5rem 0; text-decoration: none; }
+.shelf .label { display: block; margin-top: calc(12px + 0.4rem); line-height: 1.1; }
+.shelf .label span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.shelf a:hover .label { color: var(--yellow); }
+.sleeve { position: relative; display: block; width: var(--size); height: var(--size); }
+.sleeve img { position: relative; display: block; width: 100%; height: 100%; background: var(--panel); outline: 4px solid var(--ink); outline-offset: -4px; }
+.shelf img { image-rendering: pixelated; }
+/* El vinilo está detrás de la funda y asoma. */
+.sleeve::before { content: ''; position: absolute; inset: 2%; background: url(/vinyl.svg) center / 100%; transition: translate 0.2s steps(5); }
+.shelf a:hover .sleeve::before, .shelf a:focus-visible .sleeve::before { translate: 30%; }
+.sleeve.open::before { translate: 33%; }
+.sleeve.spinning::before { animation: spin 1.8s steps(16) infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+.album { --size: 200px; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem calc(var(--size) / 3 + 2rem); margin-bottom: 2rem; }
+.album > div { flex: 1 1 18rem; min-width: 0; }
+.album h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); overflow-wrap: anywhere; }
+.by { font-size: 1.75rem; color: var(--teal); }
+@media (min-width: 40rem) {
+  .shelf { --size: 150px; }
+  .album { --size: 300px; }
+}
 
 /* Búsqueda */
 .search { display: flex; gap: 1rem; margin-top: 1.5rem; }
