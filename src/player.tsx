@@ -10,6 +10,8 @@ type PlayerApi = {
   /** Reproduce `tracks[index]` con la lista como cola; si ya es la actual, pausa o sigue. */
   play: (tracks: Track[], index: number) => void
   add: (track: Track) => void
+  /** Empieza la lista desde el principio. */
+  playAll: (tracks: Track[]) => void
 }
 
 const Player = createContext<PlayerApi | null>(null)
@@ -66,6 +68,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     playing,
     play: (tracks, index) => (tracks[index].id === current?.id ? toggle() : dispatch({ type: 'play', tracks, index })),
     add: (track) => dispatch({ type: 'add', track }),
+    playAll: (tracks) => dispatch({ type: 'play', tracks, index: 0 }),
   }
 
   return (

@@ -3,8 +3,10 @@ import { useSearchParams } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import { searchTracks, type Track } from './itunes.ts'
 import { useTitle } from './pages.tsx'
-import { Equalizer, Icon } from './PixelArt.tsx'
+import { Icon } from './PixelArt.tsx'
 import { usePlayer } from './player.tsx'
+import { SaveButton } from './SaveButton.tsx'
+import { TrackRow } from './TrackRow.tsx'
 
 export function Search() {
   const { t, lang } = useI18n()
@@ -57,32 +59,14 @@ export function Search() {
       {tracks && tracks.length > 0 && (
         <>
           <ul className="results">
-            {tracks.map((track, i) => {
-              const isCurrent = player.current?.id === track.id
-              const isPlaying = isCurrent && player.playing
-              return (
-                <li className="panel" key={track.id} aria-current={isCurrent}>
-                  <img src={track.art} alt="" width="64" height="64" loading="lazy" />
-                  <div className="song">
-                    <strong>
-                      {track.title} {isPlaying && <Equalizer />}
-                    </strong>
-                    <span>
-                      {track.artist} · {track.album}
-                    </span>
-                    <a href={track.url} target="_blank" rel="noreferrer">
-                      {t('listenApple')}
-                    </a>
-                  </div>
-                  <button type="button" className="icon main" aria-label={`${isPlaying ? t('pause') : t('play')}: ${track.title}`} onClick={() => player.play(tracks, i)}>
-                    <Icon name={isPlaying ? 'pause' : 'play'} />
-                  </button>
-                  <button type="button" className="icon" title={t('addQueue')} aria-label={`${t('addQueue')}: ${track.title}`} onClick={() => player.add(track)}>
-                    <Icon name="add" />
-                  </button>
-                </li>
-              )
-            })}
+            {tracks.map((track, i) => (
+              <TrackRow key={track.id} tracks={tracks} index={i}>
+                <SaveButton track={track} />
+                <button type="button" className="icon" title={t('addQueue')} aria-label={`${t('addQueue')}: ${track.title}`} onClick={() => player.add(track)}>
+                  <Icon name="add" />
+                </button>
+              </TrackRow>
+            ))}
           </ul>
           <p className="credit">{t('courtesy')}</p>
         </>

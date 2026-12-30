@@ -41,3 +41,12 @@ export async function searchTracks(term: string, country: string, signal: AbortS
   if (!response.ok) throw new Error(`iTunes respondió ${response.status}`)
   return parseTracks(await response.json())
 }
+
+/** Las canciones de un enlace compartido, en su orden. Las que Apple ya no tenga faltan. */
+export async function lookupTracks(ids: number[], country: string, signal: AbortSignal) {
+  const query = new URLSearchParams({ id: ids.join(','), country })
+  const response = await fetch(`https://itunes.apple.com/lookup?${query}`, { signal })
+  if (!response.ok) throw new Error(`iTunes respondió ${response.status}`)
+  const found = new Map(parseTracks(await response.json()).map((track) => [track.id, track]))
+  return ids.flatMap((id) => found.get(id) ?? [])
+}

@@ -119,6 +119,20 @@ main { width: 100%; flex: 1; }
 .queue .queue-song { flex: 1; min-width: 0; text-align: left; background: none; color: inherit; box-shadow: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .queue li[aria-current='true'] .queue-song { color: var(--yellow); }
 
+/* Playlists */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+input:not([type='range']) { font: inherit; min-width: 0; background: var(--ink); color: var(--text); border: 0; padding: 0.5rem 1rem; box-shadow: var(--frame); }
+.row input { flex: 1 1 12rem; }
+button:disabled { opacity: 0.4; cursor: default; }
+.button:disabled:hover { background: var(--pink); }
+.actions { display: flex; flex: none; gap: 0.75rem; }
+a.song { text-decoration: none; }
+.share input { width: 100%; margin-bottom: 1.5rem; font-size: 1rem; }
+dialog { margin: auto; width: min(24rem, calc(100% - 2rem)); border: 0; color: var(--text); }
+dialog::backdrop { background: rgb(11 7 22 / 0.8); }
+dialog ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.chip[aria-pressed='true'] { background: var(--teal); color: var(--ink); }
+
 /* En móvil la barra de tiempo baja a su fila y los botones caben en una. */
 @media (max-width: 40rem) {
   .player-bar { gap: 0.6rem 0.75rem; }
@@ -129,4 +143,7 @@ main { width: 100%; flex: 1; }
   .results li { gap: 0.6rem; }
   .results img { width: 48px; height: 48px; }
   .song strong { white-space: normal; }
+  .results li { flex-wrap: wrap; }
+  .results .song { flex-basis: calc(100% - 60px); }
+  .results .actions { margin-left: auto; }
 }

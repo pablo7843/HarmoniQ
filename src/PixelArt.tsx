@@ -49,6 +49,9 @@ export function Equalizer() {
 }
 
 const ICONS = {
+  heart: 'M1 2h1V1h2v1h1V1h2v1h1v3H7v1H6v1H5v1H3V7H2V6H1V5H0V2z',
+  up: 'M3 1h2v1h1v1h1v1h1v1H5v3H3V5H0V4h1V3h1V2h1z',
+  down: 'M3 1h2v3h3v1H7v1H6v1H5v1H3V7H2V6H1V5H0V4h3z',
   play: 'M2 1h1v1h2v1h1v1h1v2H6v1H5v1H3v1H2z',
   pause: 'M1 1h2v7H1zM5 1h2v7H5z',
   previous: 'M1 1h1v7H1zM7 1v7H6V7H5V6H4V5H3V4h1V3h1V2h1V1z',

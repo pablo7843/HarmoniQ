@@ -36,7 +36,7 @@ export function Home() {
   )
 }
 
-/** Página pendiente: las fases 3 y 4 la sustituyen. */
+/** Página pendiente: la fase 4 la sustituye. */
 export function Soon({ title }: { title: Key }) {
   const { t } = useI18n()
   useTitle(t(title))
