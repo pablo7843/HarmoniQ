@@ -1,165 +1,49 @@
 <div align="center">
-<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="HarmoniQ: un boton de play junto a un ecualizador que baila, con notas musicales" width="100%"></a>
-</div>
 
-<div align="center">
+![HarmoniQ](.github/banner.svg)
 
-# 🎵 HarmoniQ
+**Search a song, hear a preview, save it in a playlist and read the lyrics. No accounts.**
 
-### `> MUSIC_LIBRARY_INITIALIZED`
-
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Create React App](https://img.shields.io/badge/CRA-09D3AC?style=for-the-badge&logo=createreactapp&logoColor=white)](https://create-react-app.dev/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://harmoni-q.vercel.app)
-
-**Aplicación web de música hecha con React y Supabase: busca canciones, organízalas en listas de reproducción y escúchalas con el reproductor integrado de Spotify. Proyecto de fin de ciclo (DAW).**
-
-[🚀 Ver Demo](https://harmoni-q.vercel.app) · [🐛 Reportar Bug](https://github.com/pablo7843/HarmoniQ/issues)
+[Open the app](https://harmoni-q.vercel.app) · [Español](README.es.md)
 
 </div>
 
----
+![Home](.github/home.jpg)
 
-## 📋 Tabla de Contenidos
+## What it does
 
-- [Descripción](#-descripción)
-- [Características](#-características)
-- [Stack Tecnológico](#-stack-tecnológico)
-- [Arquitectura](#-arquitectura)
-- [Instalación](#-instalación)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Contexto Académico](#-contexto-académico)
-- [Autor](#-autor)
+- **Search** songs in the iTunes catalogue and play 30-second previews in its own player, with a queue.
+- **Playlists** kept in your browser: create, rename, delete, reorder.
+- **Share** a playlist with a link. It only carries the name and the song ids, so the songs are always fetched from Apple.
+- **Lyrics** for each song, from [LRCLIB](https://lrclib.net).
+- Spanish, English and Valencian.
 
----
+![Search and player](.github/search.jpg)
+![A playlist](.github/playlist.jpg)
 
-## 📖 Descripción
+## How it is built
 
-HarmoniQ permite buscar canciones a través de una API de Spotify (vía RapidAPI), guardarlas en listas de reproducción propias y reproducirlas mediante el **reproductor embebido de Spotify**. La búsqueda de letras usa la misma API. La autenticación y el almacenamiento de las listas se gestionan con **Supabase**.
+React, TypeScript and Vite. There is no backend and there are no keys: the browser talks to the public iTunes Search API and to LRCLIB.
 
-> La reproducción se hace con el *embed* oficial de Spotify (iframe), no con archivos de audio propios.
+This is a rewrite of my final project for the Web Application Development diploma (DAW), which used a hosted database and a paid third-party API and stopped working.
 
----
+## Run it
 
-## ✨ Características
-
-- **Búsqueda de canciones** por nombre (API de Spotify vía RapidAPI).
-- **Listas de reproducción propias** — crear, listar y abrir listas guardadas en Supabase.
-- **Guardar canciones** en una lista desde los resultados de búsqueda.
-- **Reproductor de Spotify** embebido para canciones y listas.
-- **Letras** de la canción junto al reproductor.
-- **Autenticación** con Supabase (registro, login, logout).
-- **Multiidioma** ES / EN / VAL con `react-intl`.
-- **Diseño responsive** con navegación propia (barra superior y vertical).
-
----
-
-## 🛠️ Stack Tecnológico
-
-| Capa | Tecnología |
-|------|-----------|
-| **Framework** | React 18 (Create React App — `react-scripts`) |
-| **Enrutado** | react-router-dom 6 |
-| **Backend / Auth** | Supabase (`@supabase/supabase-js` + REST por `fetch`) |
-| **API de música** | Spotify Web API vía RapidAPI (búsqueda y letras) |
-| **Reproducción** | Spotify Embed (iframe) |
-| **i18n** | react-intl (ES / EN / VAL) |
-| **UI** | CSS propio · FontAwesome |
-| **HTTP** | `fetch` · axios |
-| **Deploy** | Vercel |
-
----
-
-## 🏗️ Arquitectura
-
-```
-Navegador (React SPA — CRA)
-   │
-   ├── Búsqueda ───────────► RapidAPI (Spotify Web)
-   ├── Letras ─────────────► RapidAPI (track_lyrics)
-   ├── Reproducción ───────► Spotify Embed (iframe)
-   │
-   └── Auth + Playlists ───► Supabase
-                              ├── Auth (/auth/v1)
-                              └── RPC: get_playlists, create_playlist_table
-```
-
-Rutas principales: `/`, `/home`, `/login`, `/register`, `/search`, `/playlists`, `/playlist/:playlistId`, `/favorites/:playlistName`, `/favorites/:playlistName/:songId/:songTitle` (letras) y 404.
-
----
-
-## 🚀 Instalación
-
-### Prerrequisitos
-- Node.js 18+
-- Un proyecto de Supabase
-- Una clave de RapidAPI con acceso a una API de Spotify Web
-
-### Pasos
+Needs Node 22.18 or later.
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/pablo7843/HarmoniQ.git
-cd HarmoniQ
-
-# 2. Instalar dependencias
 npm install
-
-# 3. Arrancar en desarrollo (http://localhost:3000)
-npm start
-
-# 4. Build de producción
-npm run build
+npm run dev
 ```
 
-> ⚠️ **Nota de seguridad:** actualmente las claves de la API y de Supabase están embebidas en el código del cliente. Para producción, muévelas a variables de entorno (`REACT_APP_*`) y restringe su uso; las claves expuestas en un repo público deben rotarse.
+`npm test` runs the tests and `npm run build` checks types and builds.
 
----
+## Limits
 
-## 📂 Estructura del Proyecto
+- Previews only; each song links to Apple Music for the full version.
+- Playlists live in one browser. Clearing its data deletes them.
+- Lyrics are not synced, and are contributed by the LRCLIB community.
 
-```
-HarmoniQ/
-├── public/
-├── src/
-│   ├── App.js · index.js
-│   ├── login.jsx · register.jsx
-│   ├── components/
-│   │   ├── supaClient.js · http.js · GenericSupabase.js   # Supabase
-│   │   ├── users.js                                        # login/registro/logout
-│   │   ├── search/          # búsqueda de canciones
-│   │   ├── songCards/       # tarjetas + guardar en playlist
-│   │   ├── playlists/       # crear y listar playlists
-│   │   ├── playlist/        # reproductor de una playlist
-│   │   ├── lyricsPage/      # letras + reproductor
-│   │   ├── home/ · menu/ · navVertical/ · footer/ · slider/
-│   │   └── languages/       # messages_es / _en / _val + selector
-│   └── *.css
-└── package.json
-```
+Previews provided courtesy of iTunes. Lyrics belong to their authors. Code under the [MIT license](LICENSE).
 
----
-
-## 🎓 Contexto Académico
-
-Proyecto de fin de ciclo del **Grado Superior de Desarrollo de Aplicaciones Web (DAW)**.
-
----
-
-## 👤 Autor
-
-**Pablo Climent**
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://pcliment.is-a.dev/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pabloclimentsanfelix)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/pablo7843)
-
----
-
-<div align="center">
-
-`HARMONIQ: ONLINE` · `AUTH: SUPABASE` · `i18n: ES | EN | VAL`
-
-</div>
+By [Pablo Climent](https://pcliment.is-a.dev/).

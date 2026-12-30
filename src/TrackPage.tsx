@@ -37,9 +37,9 @@ export function TrackPage() {
 
   if (!valid || (song && !track))
     return (
-      <p className="status" role="alert">
+      <h1 className="notice">
         {song?.error ? t('searchError') : t('noTrack')}
-      </p>
+      </h1>
     )
   if (!track) return <p className="status" role="status">{t('loading')}</p>
 

@@ -67,7 +67,7 @@ export function PlaylistPage() {
   if (!list)
     return (
       <section className="hero">
-        <p>{t('noPlaylist')}</p>
+        <h1 className="notice">{t('noPlaylist')}</h1>
         <Link className="button" to="/playlists">
           {t('playlists')}
         </Link>
@@ -178,7 +178,7 @@ export function Shared() {
     return () => abort.abort()
   }, [query])
 
-  if (!share) return <p className="status">{t('badLink')}</p>
+  if (!share) return <h1 className="notice">{t('badLink')}</h1>
   const tracks = result?.query === query ? result.tracks : undefined
 
   const save = () => {

@@ -1,4 +1,5 @@
-import { Link, NavLink, Route, Routes } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useI18n } from './i18n.tsx'
 import { LANGS } from './lang.ts'
 import { Home, NotFound } from './pages.tsx'
@@ -11,6 +12,18 @@ import { PlaylistsProvider } from './store.tsx'
 
 export function App() {
   const { t, lang, setLang } = useI18n()
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const shown = useRef(pathname)
+
+  // Al cambiar de página: arriba del todo y con el foco en el contenido, como una carga normal.
+  useEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
+    window.scrollTo(0, 0)
+    main.current!.focus({ preventScroll: true })
+  }, [pathname])
+
   return (
     <PlaylistsProvider>
       <PlayerProvider>
@@ -36,7 +49,7 @@ export function App() {
             ))}
           </div>
         </header>
-        <main id="main">
+        <main id="main" ref={main} tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
