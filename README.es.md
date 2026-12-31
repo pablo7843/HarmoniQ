@@ -54,4 +54,4 @@ npm run dev
 
 Fragmentos cortesía de iTunes. Las letras son de sus autores y las portadas, de sus propietarios. Código con [licencia MIT](LICENSE).
 
-De [Pablo Climent](https://pcliment.is-a.dev/).
+De [Pablo Climent](https://pcliment.is-a.dev/es/).
